@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
+<script>try{var _t=localStorage.getItem("eigenarium-theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <link rel="icon" href="data:,">
 <title>Eigenarium — The Robot Commonwealth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -376,6 +377,49 @@ textarea.code-in{width:100%;min-height:150px;border-radius:14px;border:1px solid
  table.data{font-size:.82rem}table.data th,table.data td{padding:8px 5px}
  .tabbar a{font-size:.66rem}
 }
+
+/* ===== examiner-fix pass ===== */
+.stat span{font-size:.66rem;letter-spacing:.05em}
+.stat{padding-right:10px;min-width:0}
+.pipeline-wrap{padding-top:36px}
+.pipeline-track{top:17px}
+.pipeline-agv{top:4px;width:38px;height:24px;margin-left:-19px;font-size:.66rem;letter-spacing:.04em}
+html[data-theme="light"] .scene-card{background:linear-gradient(170deg,#fdf3d8,#e8ecff 75%)}
+html[data-theme="light"] .scene-head{color:#211c45}
+html[data-theme="light"] .scene-head p{color:#4c4770}
+html[data-theme="light"] .tour-row .cap{color:#6d6890}
+html[data-theme="light"] .tour-btn,html[data-theme="light"] .chip-btn,html[data-theme="light"] .scene-robots button{border-color:rgba(43,36,84,.35);background:rgba(255,255,255,.55);color:#211c45}
+html[data-theme="light"] .tour-btn[aria-pressed="true"]{background:#0e7c8c;color:#fff}
+html[data-theme="light"] .chip-btn[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
+html[data-theme="light"] .speed-ctl{border-color:rgba(43,36,84,.35);color:#211c45}
+.scene-robots .cap{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#8b91b3;flex-basis:100%}
+html[data-theme="light"] .scene-robots .cap{color:#6d6890}
+.scene-robots button.offisland{border-style:dashed;opacity:.85}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.table-scroll table.data{min-width:560px}
+.tour-progress{height:10px;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel);margin-top:14px}
+.tour-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .35s}
+.search-dialog .dlg-head{display:flex;align-items:flex-start;gap:12px}
+.search-dialog .dlg-head label{flex:1}
+.search-close{flex:none;border:1px solid var(--line);background:var(--panel2);color:var(--cream);border-radius:999px;width:44px;height:44px;font-size:1.1rem;line-height:1}
+.search-results button{align-items:flex-start;min-height:52px}
+.search-results button>span:last-child{min-width:0;overflow-wrap:anywhere}
+.search-results small{margin-top:2px;line-height:1.45}
+.ritual-grid{grid-template-columns:minmax(0,1fr);max-width:940px}
+.index-list a{display:inline-block;padding:5px 0}
+.flash-face .answer-slot{color:var(--muted)}
+@media (max-width:680px){
+  .header-in{gap:7px}
+  .search-btn .search-word{display:none}
+  .search-btn{padding:0 12px}
+  .logo-name{font-size:1.12rem}
+  .tabbar a{font-size:.6rem;padding:8px 1px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .scene-status{font-size:.84rem}
+  .bar-row{grid-template-columns:88px minmax(0,1fr)!important}
+  .bar-row>*:last-child{grid-column:2}
+  .district-head .ring{white-space:normal}
+}
 @media print{
  header,.tabbar,.scene-controls,.tour-row,.cta-row,.hero-hints,.search-btn,.theme-btn,.lab-btns,.tour-nav,footer,.skip{display:none!important}
  body{background:#fff;color:#111;padding:0}
@@ -404,8 +448,8 @@ textarea.code-in{width:100%;min-height:150px;border-radius:14px;border:1px solid
       <a href="#/project">Project</a>
       <a href="#/evidence">Evidence</a>
     </nav>
-    <button class="search-btn" id="searchBtn" aria-label="Search topics, robots and rubric">🔍 Search <kbd>Ctrl K</kbd></button>
-    <button class="theme-btn" id="themeBtn" aria-pressed="false" aria-label="Switch to day shift light theme">☀ <span>Day shift</span></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search everything: topics, robots, rubric and doors"><span aria-hidden="true">🔍</span> <span class="search-word">Search all</span> <kbd>Ctrl K</kbd></button>
+    <button class="theme-btn" id="themeBtn" aria-pressed="false" aria-label="Switch to day shift light theme">☾ <span>Night shift · on</span></button>
   </div>
 </header>
 
@@ -462,7 +506,10 @@ textarea.code-in{width:100%;min-height:150px;border-radius:14px;border:1px solid
           <button class="chip-btn" id="qualityBtn" aria-pressed="false">✨ Quality: Full</button>
           <span class="speed-ctl"><label for="speedRange">AGV speed</label><input type="range" id="speedRange" min="0.2" max="2.5" step="0.1" value="1"><output id="speedOut">1.0×</output></span>
         </div>
-        <div class="scene-robots" aria-label="Robots in the 3D scene">
+        <div class="scene-robots" aria-label="Meet the robot crew">
+          <span class="cap">Meet the crew — 8 live on the island, all 13 here (dashed = in the family index below)</span>
+          <button data-open-robot="eigen" class="offisland">EIGEN</button>
+          <button data-open-robot="vec" class="offisland">VEC Fleet</button>
           <button data-open-robot="kira">KIRA</button>
           <button data-open-robot="sylva">SYLVA</button>
           <button data-open-robot="bayes">BAYES</button>
@@ -471,6 +518,9 @@ textarea.code-in{width:100%;min-height:150px;border-radius:14px;border:1px solid
           <button data-open-robot="hogeye">HOG-EYE</button>
           <button data-open-robot="valid">VALID</button>
           <button data-open-robot="pica">PICA</button>
+          <button data-open-robot="marge" class="offisland">MARGE</button>
+          <button data-open-robot="shep" class="offisland">SHEP</button>
+          <button data-open-robot="relay" class="offisland">RELAY</button>
         </div>
       </div>
     </div>
@@ -486,7 +536,7 @@ textarea.code-in{width:100%;min-height:150px;border-radius:14px;border:1px solid
       </div>
       <div class="pipeline-wrap reveal">
         <div class="pipeline-track" aria-hidden="true"></div>
-        <div class="pipeline-agv" id="pipelineAgv" aria-hidden="true">x₁x₂</div>
+        <div class="pipeline-agv" id="pipelineAgv" aria-hidden="true">AGV</div>
         <div class="pipeline" id="pipelineGrid">
           <button class="station" data-station="0"><span class="num">STATION 01</span><span class="glyph" aria-hidden="true">⚓</span><h3>Data Port</h3><p>Raw crates arrive: Iris, Wine, Breast Cancer, Diabetes, LFW faces. VEC AGVs load feature vectors <em>x = (x₁, x₂, …)</em> and check the manifest — shape, types, missing values.</p></button>
           <button class="station" data-station="1"><span class="num">STATION 02</span><span class="glyph" aria-hidden="true">🧼</span><h3>Wash &amp; Scale</h3><p>Imputation, encoding and StandardScaler scrub each crate. Crucially, the scaler learns its mean and variance from the <strong>train lane only</strong>.</p></button>
@@ -505,7 +555,7 @@ textarea.code-in{width:100%;min-height:150px;border-radius:14px;border:1px solid
       <div class="sec-head reveal">
         <p class="eyebrow">The Robot Family</p>
         <h2>Thirteen agents, <em>one curriculum</em></h2>
-        <p>Each robot owns a topic and teaches it in its workshop: it asks the question, you operate its machine, break its settings, get inspected, read its code, and defend your choices in viva. Eight of them are live on the 3D island above.</p>
+        <p>Each robot teaches in its workshop(s): it asks the question, you operate its machine, break its settings, get inspected, read its code, and defend your choices in viva. Eight of the thirteen are live on the 3D island above; all thirteen are in the index below, and every robot hosts at least one of the 20 workshops: EIGEN, LOGI and SYLVA host two each, the VEC fleet and PICA host three each — one robot, several machines.</p>
       </div>
       <div class="eigen-bar reveal">
         <span class="eigen-face" id="eigenFace" aria-hidden="true"></span>
@@ -514,7 +564,7 @@ textarea.code-in{width:100%;min-height:150px;border-radius:14px;border:1px solid
           <p id="eigenLine">“Ask me for a robot or a topic — try ‘trees’, ‘probability’ or ‘faces’. I'm a scripted guide with a search index, honestly labelled: not an LLM, no backend.”</p>
         </div>
         <div class="search-box">
-          <input id="robotSearch" type="search" placeholder="Search robots & topics…" aria-label="Search robots and topics">
+          <input id="robotSearch" type="search" placeholder="Filter the 13 robots…" aria-label="Filter the 13 robots in this index">
         </div>
         <span class="progress-pill" id="progressPill" role="status">Crew progress <b>0 / 13</b></span>
       </div>
@@ -528,7 +578,7 @@ textarea.code-in{width:100%;min-height:150px;border-radius:14px;border:1px solid
       <div class="sec-head reveal">
         <p class="eyebrow">Workshop · Topic 9 of 20 · Algorithms District</p>
         <h2>KIRA's workshop: <em>k-Nearest Neighbours</em></h2>
-        <p>One full workshop, working end to end. Drag the gold probe anywhere on the decision map — KIRA polls her <em>k</em> nearest training crates and votes. Then tilt the 3D decision surface, break her settings, and face JUDGE VALID.</p>
+        <p>One full workshop, working end to end — the same canonical lab, data and settings as Topic 9 in the Atlas (one KIRA, one dataset: change k here and Topic 9 changes too). Drag the gold probe anywhere on the decision map — KIRA polls her <em>k</em> nearest training crates and votes. Then tilt the 3D decision surface, break her settings, and face JUDGE VALID.</p>
       </div>
       <div class="workshop">
         <div class="lab reveal">
@@ -598,25 +648,25 @@ textarea.code-in{width:100%;min-height:150px;border-radius:14px;border:1px solid
             <p>Given a new crate with no label, KIRA refuses to learn a formula. She stores every training crate and asks: <em>what are the k most similar crates I have already seen?</em> Their majority label becomes the prediction.</p>
           </article>
           <article class="step reveal">
-            <span class="tag">2 · Derive It</span>
+            <span class="tag">3 · Derive It</span>
             <h3>Distance, then democracy</h3>
             <p>Similarity is Euclidean distance in feature space — which is why Wash &amp; Scale matters: an unscaled feature with big units would shout over the others.</p>
             <div class="formula">d(x, xᵢ) = √[ (x₁ − xᵢ₁)² + (x₂ − xᵢ₂)² ]<br>ŷ = majority{ yᵢ : xᵢ ∈ Nₖ(x) }<br>P(B | x) = (votes for B) / k — the surface height</div>
             <p>There is no training phase to speak of — k-NN is a <em>lazy learner</em>. All the work happens at prediction time, which is exactly what the gold lines are showing you.</p>
           </article>
           <article class="step reveal">
-            <span class="tag">3 · Break It</span>
+            <span class="tag">5 · Break It</span>
             <h3>Slide k to both extremes</h3>
             <p><strong>k = 1:</strong> KIRA copies her single nearest neighbour — the map turns jagged, the 3D surface becomes a field of spikes, train accuracy hits 100%, and noise gets memorised. High variance.</p>
             <p><strong>k = 31:</strong> the vote smooths into broad regions and a gentle surface, and may steamroller real structure. High bias. The craft is choosing k by validation, not by vibes.</p>
           </article>
           <article class="step reveal">
-            <span class="tag">4 · Judge It</span>
+            <span class="tag">6 · Judge It</span>
             <h3>VALID reads the gap</h3>
-            <p>Train accuracy flatters; test accuracy testifies. A wide train–test gap is the fingerprint of overfitting — try k = 1 with the noise slider up and watch VALID's verdict change.</p>
+            <p>Train accuracy flatters; test accuracy testifies. The gap is always reported signed, as train − test: a wide positive gap is the fingerprint of overfitting — try k = 1 with the noise slider up and watch VALID's verdict change. (Steps 2 · See It is the lab on the left; 4 · Work It lives in the full Topic 9 workshop.)</p>
           </article>
           <article class="step reveal">
-            <span class="tag">5 · Code It</span>
+            <span class="tag">7 · Code It</span>
             <h3>The same workshop in scikit-learn</h3>
 <pre><span class="cm"># Scaler: TRAIN only — no leakage</span>
 pipe = Pipeline([
@@ -630,7 +680,7 @@ accuracy_score(y_test,
             <p>The browser lab above is the from-scratch twin of this pipeline: same split discipline, same vote.</p>
           </article>
           <article class="step reveal">
-            <span class="tag">6 · Defend It — viva check</span>
+            <span class="tag">8 · Defend It — viva check</span>
             <h3>Three questions from the examiner</h3>
             <div id="quiz"></div>
           </article>
@@ -660,11 +710,12 @@ accuracy_score(y_test,
         <div>
           <h3>Examiner Mode — the Rubric Tour</h3>
           <p>EIGEN walks the examiner through all twelve criteria in order, opening the precise evidence for each: the live lab, the derivation, the metrics, the code. A printable rubric sheet mirrors the same twelve stops for the paper file.</p>
-          <p>The tour steps through the wall criterion by criterion, each stop linking to live evidence.</p>
           <div class="tour-nav">
             <button class="btn gold" id="tourStart">▶ Start rubric tour</button>
+            <button class="btn" id="tourBack" disabled>← Back</button>
             <button class="btn" id="tourNext" disabled>Next criterion →</button>
           </div>
+          <div class="tour-progress" role="progressbar" aria-label="Rubric tour progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="tourProgress"><i></i></div>
         </div>
         <div class="tour-box" role="status" aria-live="polite">
           <span class="tag" id="tourTag">Rubric tour · Ready</span>
@@ -681,12 +732,12 @@ accuracy_score(y_test,
       <div class="sec-head">
         <p class="eyebrow">Atlas · Learn</p>
         <h2>Five districts, <em>twenty workshops</em></h2>
-        <p>Every topic is a robot's workshop with the same ritual: The Question → See It (live lab) → Derive It → Work It → Break It → Judge It → Code It → Defend It. Progress is saved on this device.</p>
+        <p>Every topic is a robot's workshop with the same ritual: The Question → See It (live lab) → Derive It → Work It → Break It → Judge It → Code It → Defend It. Districts run in curriculum order — Foundations 4 + Data 3 + Evaluation 1 + Algorithms 10 + Applications 2 = 20 workshops. Progress is saved on this device.</p>
       </div>
       <div class="eigen-bar">
         <span class="eigen-face" id="eigenFace2" aria-hidden="true"></span>
-        <div class="who"><b>EIGEN's atlas desk</b><p id="atlasLine">Search a topic, open a district, or continue where you left off. Press Ctrl/⌘-K anywhere for the command palette.</p></div>
-        <div class="search-box"><input id="atlasSearch" type="search" placeholder="Filter 20 topics…" aria-label="Filter topics"></div>
+        <div class="who"><b>EIGEN's atlas desk</b><p id="atlasLine">Filter topics here, or press Ctrl/⌘-K anywhere to search everything (topics, robots, rubric, doors).</p></div>
+        <div class="search-box"><input id="atlasSearch" type="search" placeholder="Filter 20 topics in this Atlas…" aria-label="Filter the 20 topics in this Atlas"></div>
         <span class="progress-pill" id="atlasProgress" role="status">Topics <b>0 / 20</b></span>
       </div>
       <div id="continueAtlas"></div>
@@ -714,7 +765,7 @@ accuracy_score(y_test,
       <div class="grid2">
         <div class="panel">
           <h3>λ Eigen-instrument — directions that survive</h3>
-          <p>Set matrix A. The grid transforms; eigenvector arrows (gold, rose) keep their direction and only stretch by λ. Complex eigenvalues mean pure rotation — no real direction survives.</p>
+          <p>Set matrix A. The grid transforms; eigenvector arrows (gold, rose) keep their direction and only stretch by λ. Complex eigenvalues mean rotation <em>plus</em> scaling (a spiral) — no real direction survives unchanged.</p>
           <canvas id="eigenCanvas" class="lab-canvas" role="img" aria-label="Eigenvector instrument: transformed grid with eigenvector arrows"></canvas>
           <div class="lab-controls" id="eigenControls"></div>
           <div class="lab-readout" id="eigenReadout" role="status"></div>
@@ -750,7 +801,7 @@ accuracy_score(y_test,
       <div class="sec-head">
         <p class="eyebrow">Arena · Six minds, one honest verdict</p>
         <h2>Same crates. <em>Six classifiers.</em> Sealed test lane.</h2>
-        <p>k-NN, Logistic Regression, Naive Bayes, Decision Tree, Random Forest and RBF-SVM — all trained from scratch in your browser on seeded synthetic data (labelled synthetic), judged by VALID on held-out crates.</p>
+        <p>k-NN, Logistic Regression, Naive Bayes, Decision Tree, Random Forest and RBF-SVM — all trained from scratch in your browser on seeded synthetic data (labelled synthetic), judged by VALID on held-out crates. Home plus six doors; this is the Arena door. Hyperparameters are fixed and disclosed under Match controls so the comparison is reproducible.</p>
       </div>
       <div class="grid2">
         <div class="panel">
@@ -766,6 +817,7 @@ accuracy_score(y_test,
         <div class="ritual-col">
           <div class="panel">
             <h3>Match controls</h3>
+            <p style="font-size:.92rem">Fixed hyperparameters (same for every seed): <b>k-NN</b> k=5, Euclidean · <b>Logistic</b> lr 0.35, 260 full-batch epochs, L2 0.001 · <b>Naive Bayes</b> Gaussian, variance floor 1e-6 · <b>Tree</b> depth 5, min-leaf 3, Gini · <b>Forest</b> 31 trees, depth 6, min-leaf 2, bootstrap, 75% features per split · <b>SVM (RBF)</b> C=2.5, γ=0.25, trained by SMO. The 20-seed sweep uses identical settings except a 15-tree forest, for speed.</p>
             <div class="lab-controls" id="arenaControls"></div>
             <div class="lab-btns">
               <button class="btn gold" id="arenaTrain">↻ Retrain all six</button>
@@ -815,7 +867,7 @@ accuracy_score(y_test,
       <div class="grid2">
         <div class="panel">
           <h3>CSV profiler</h3>
-          <p>Paste CSV with a header row. Types, missing values, mean/median, IQR outliers and correlations are computed live.</p>
+          <p>Paste CSV with a header row — it profiles automatically as you type or load a file. Types, missing values, mean/median, IQR outliers, correlations and row-level problems are computed live.</p>
           <textarea class="code-in" id="csvIn" aria-label="Paste CSV data">sepal_len,sepal_wid,petal_len,species
 5.1,3.5,1.4,setosa
 4.9,3.0,1.4,setosa
@@ -827,7 +879,7 @@ accuracy_score(y_test,
 6.1,2.8,4.7,versicolor
 7.6,3.0,6.6,virginica
 5.4,3.9,1.7,setosa</textarea>
-          <div class="lab-btns"><button class="btn gold" id="csvRun">Profile CSV</button>
+          <div class="lab-btns">
           <label class="btn" for="csvFile" style="cursor:pointer">Load .csv file</label>
           <input type="file" id="csvFile" accept=".csv,text/csv" style="position:absolute;opacity:0;width:1px;height:1px"></div>
           <div id="csvOut" style="margin-top:14px"></div>
@@ -835,9 +887,9 @@ accuracy_score(y_test,
         <div class="ritual-col">
           <div class="panel">
             <h3>Wash &amp; Scale — leakage check</h3>
-            <p>A seeded synthetic delivery with missing values and an outlier crate. Choose imputation and scaling, then try fitting the scaler on <em>all</em> crates — VALID is watching.</p>
+            <p>The <em>same</em> 120 seeded crates as Topic 6 (Wrangling), split 84 train / 36 test, with the same missing-value pattern. Choose imputation and scaling, then try fitting the scaler on <em>all</em> crates — VALID is watching. Left panel: before. Right panel: after.</p>
             <div class="lab-controls" id="prepControls"></div>
-            <canvas id="prepCanvas" class="lab-canvas" style="height:260px" role="img" aria-label="Scatter of data before and after preprocessing"></canvas>
+            <canvas id="prepCanvas" class="lab-canvas" style="height:330px" role="img" aria-label="Scatter of data before and after preprocessing"></canvas>
             <div id="prepOut"></div>
           </div>
           <div class="panel">
@@ -877,7 +929,7 @@ accuracy_score(y_test,
           <h3>Warehouse — live risk map</h3>
           <p>Each shelf cell is a SKU, coloured by predicted 7-day stockout risk. Gold AGVs drive to SKUs above your decision threshold.</p>
           <canvas id="warehouseCanvas" class="lab-canvas" role="img" aria-label="Warehouse shelf grid coloured by stockout risk with AGVs restocking flagged SKUs"></canvas>
-          <div class="legend"><span><i style="background:#4ade80"></i>Safe</span><span><i style="background:#e8b34b"></i>Watch</span><span><i style="background:#f87171"></i>Restock now</span></div>
+          <div class="legend"><span><i style="background:#4ade80"></i>Safe</span><span><i style="background:#e8b34b"></i>Watch</span><span><i style="background:#f87171"></i>At/above threshold — restock</span><span><i style="background:#e8b34b;border-radius:3px"></i>AGV badge = dispatched to that SKU</span><span>Cell shows SKU and predicted risk %</span></div>
           <div class="lab-readout" id="warehouseReadout" role="status"></div>
         </div>
         <div class="ritual-col">
@@ -898,7 +950,7 @@ accuracy_score(y_test,
       <div class="panel" style="margin-top:22px">
         <h3>Model comparison — held-out future weeks</h3>
         <div id="projectTable"></div>
-        <p style="font-size:.9rem">Boosting here is a from-scratch gradient-boosted stump ensemble. All metrics computed live on the synthetic teaching set; do not quote them as warehouse performance.</p>
+        <p style="font-size:.9rem">Boosting here is a from-scratch gradient-boosted stump ensemble. Metrics in this table use all 1,200 held-out test records (100 SKUs × 12 future weeks, weeks 28–39) at the chosen threshold; the warehouse map above shows only the latest week (100 SKUs), which is why its flagged count is smaller. All metrics computed live on the synthetic teaching set; do not quote them as warehouse performance.</p>
       </div>
       <div class="district">
         <div class="district-head" style="--dc:var(--rose)"><span class="dtag">Applications</span><h3>Where the Commonwealth goes to work</h3><p>Industrial AI directions, with honest limits.</p></div>
@@ -917,7 +969,7 @@ accuracy_score(y_test,
       <div class="sec-head">
         <p class="eyebrow">Evidence · Methodology &amp; defence</p>
         <h2>How this was built, <em>and how to defend it</em></h2>
-        <p>The rubric wall and Examiner Tour are above this section in the Evidence door. Below: methodology, viva flashcards, Python companions, integrity notes and the printable rubric sheet.</p>
+        <p>Methodology, viva flashcards, Python companions, integrity notes and the printable rubric sheet — the defence file behind the rubric wall.</p>
       </div>
       <div class="grid2eq">
         <div class="panel"><h3>Methodology</h3>
@@ -970,8 +1022,8 @@ accuracy_score(y_test,
     </div>
     <div>
       <h3>Full-site status</h3>
-      <p>The complete Robot Commonwealth: 3D island, 20 robot workshops, Arena, Data Lab, FMCG project and Evidence door — every lab computes live in your browser.</p>
-      <p>This edition is a preview build; the original live site at <a href="https://eigenarium.vercel.app/#home" target="_blank" rel="noopener">eigenarium.vercel.app</a> is untouched.</p>
+      <p>The complete Robot Commonwealth: Home plus six doors — Atlas (20 workshops), Instruments, Arena, Data, Project and Evidence — every lab computes live in your browser.</p>
+      <p>The earlier edition remains at <a href="https://eigenarium.vercel.app/#home" target="_blank" rel="noopener">eigenarium.vercel.app</a>.</p>
     </div>
     <div>
       <h3>Eigenarium</h3>
@@ -982,6 +1034,7 @@ accuracy_score(y_test,
 </footer>
 
 <nav class="tabbar" aria-label="Mobile">
+  <a href="#/"><i aria-hidden="true">🏠</i>Home</a>
   <a href="#/atlas"><i aria-hidden="true">🗺</i>Atlas</a>
   <a href="#/instruments"><i aria-hidden="true">🧭</i>Labs</a>
   <a href="#/arena"><i aria-hidden="true">⚔</i>Arena</a>
@@ -1022,7 +1075,7 @@ var ROBOTS = [
  {id:"eigen", name:"EIGEN", job:"Host agent · Guide", color:"#e8b34b", glyph:"λ",
   desc:"The Commonwealth's host. EIGEN runs search, tracks your crew progress, and conducts the Examiner Rubric Tour. Scripted and search-driven — honestly labelled, not an LLM.",
   teaches:"Navigation, search, progress, rubric tour", status:"On duty — Atlas & search", keywords:"guide host search help tour examiner"},
- {id:"vec", name:"VEC Fleet", job:"AGV couriers · Data transport", color:"#4fd8e8", glyph:"x⃗",
+ {id:"vec", name:"VEC Fleet", job:"AGV couriers · Data transport", color:"#4fd8e8", glyph:"x",
   desc:"The AGV fleet that carries feature-vector crates x = (x₁, x₂, …) along eigenvector rails between districts. If data moves in the Commonwealth, a VEC moved it. Press Dispatch AGV on the island to send one yourself.",
   teaches:"Feature vectors, datasets, data flow", status:"Live on the 3D island", keywords:"agv vector transport crates dataset features"},
  {id:"kira", name:"KIRA", job:"Scout · k-Nearest Neighbours", color:"#4fd8e8", glyph:"k",
@@ -1034,7 +1087,7 @@ var ROBOTS = [
  {id:"bayes", name:"BAYES", job:"Elder · Naive Bayes", color:"#a78bfa", glyph:"P",
   desc:"The elder with orbiting probability orbs — you can see them circling him on the island. BAYES assumes features are independent given the class — naive, he admits — yet devastatingly effective on text and small data.",
   teaches:"Bayes' theorem, priors, conditional independence", status:"Workshop open", keywords:"naive bayes probability prior theorem"},
- {id:"sylva", name:"SYLVA", job:"Arborist · Trees & Random Forest", color:"#4ade80", glyph:"🌿",
+ {id:"sylva", name:"SYLVA", job:"Arborist · Trees & Random Forest", color:"#4ade80", glyph:"Y",
   desc:"A tree robot who asks yes/no questions until the crates sort themselves. When one tree overfits, her siblings appear — a Random Forest voting together.",
   teaches:"Decision trees, entropy, Random Forest", status:"Workshop open", keywords:"decision tree random forest entropy gini ensemble"},
  {id:"marge", name:"MARGE", job:"Border guard · Support Vector Machine", color:"#fb7185", glyph:"‖",
@@ -1046,13 +1099,13 @@ var ROBOTS = [
  {id:"shep", name:"SHEP", job:"Shepherd · k-Means Clustering", color:"#4ade80", glyph:"◎",
   desc:"A shepherd who groups unlabelled crates around k wandering centroids, reassigning strays until every flock settles. Unsupervised, unbothered.",
   teaches:"k-means, centroids, elbow method", status:"Workshop open", keywords:"kmeans clustering unsupervised centroids"},
- {id:"neura", name:"NEURA", job:"Apprentice · Neural Network (MLP)", color:"#fb7185", glyph:"◍",
+ {id:"neura", name:"NEURA", job:"Apprentice · Neural Network (MLP)", color:"#fb7185", glyph:"◐",
   desc:"The young apprentice whose glass dome shows layered neurons lighting up as she learns by backpropagation — gradient by gradient, epoch by epoch, watched by the whole family.",
   teaches:"MLP, backpropagation, activation functions", status:"Workshop open", keywords:"neural network mlp backpropagation deep learning"},
  {id:"relay", name:"RELAY Team", job:"Relay squad · Gradient Boosting", color:"#e8b34b", glyph:"Σ",
   desc:"A relay squad of small trees, each sprinting to correct the previous runner's mistakes. Weak learners, passed baton by baton, become a champion.",
   teaches:"Gradient boosting, residuals, learning rate", status:"Workshop open", keywords:"gradient boosting xgboost ensemble residuals"},
- {id:"hogeye", name:"HOG-EYE", job:"Drone · Face Detection (HOG)", color:"#a78bfa", glyph:"👁",
+ {id:"hogeye", name:"HOG-EYE", job:"Drone · Face Detection (HOG)", color:"#a78bfa", glyph:"◉",
   desc:"The patrol drone who reads faces as histograms of oriented gradients — edges and orientations, not identities — sweeping the island and the LFW dataset from above, scanning cone on.",
   teaches:"HOG features, sliding windows, LFW dataset", status:"Workshop open", keywords:"hog face detection computer vision lfw gradients"},
  {id:"valid", name:"JUDGE VALID", job:"Inspector · Evaluation & Validation", color:"#e8b34b", glyph:"⚖",
@@ -1077,29 +1130,38 @@ var completed = {};
 
 /* ================= robot faces ================= */
 function robotFace(color, glyph){
-  return '<svg viewBox="0 0 80 80" width="100%" height="100%" aria-hidden="true">'
+  return '<svg viewBox="0 0 80 88" width="100%" height="100%" aria-hidden="true">'
     + '<line x1="40" y1="8" x2="40" y2="20" stroke="'+color+'" stroke-width="3" stroke-linecap="round"/>'
     + '<circle cx="40" cy="7" r="4.5" fill="'+color+'"/>'
     + '<rect x="14" y="20" width="52" height="44" rx="13" fill="rgba(127,140,200,.14)" stroke="'+color+'" stroke-width="2.6"/>'
     + '<rect x="8" y="36" width="6" height="14" rx="3" fill="'+color+'"/><rect x="66" y="36" width="6" height="14" rx="3" fill="'+color+'"/>'
     + '<circle cx="30" cy="38" r="4.6" fill="'+color+'"/><circle cx="50" cy="38" r="4.6" fill="'+color+'"/>'
     + '<path d="M31 52 q9 6 18 0" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round"/>'
-    + '<text x="40" y="76" text-anchor="middle" font-size="11" fill="'+color+'" font-family="IBM Plex Mono,monospace">'+glyph+'</text></svg>';
+    + '<rect x="27" y="68" width="26" height="17" rx="8.5" fill="rgba(127,140,200,.16)" stroke="'+color+'" stroke-width="1.6"/>'
+    + '<text x="40" y="80.5" text-anchor="middle" font-size="12" font-weight="600" fill="'+color+'" font-family="IBM Plex Mono,monospace">'+glyph+'</text></svg>';
 }
 document.getElementById("eigenFace").innerHTML = robotFace("#e8b34b","λ");
 document.getElementById("kiraFace").innerHTML = robotFace("#4fd8e8","k");
 
 /* ================= theme ================= */
 var themeBtn = document.getElementById("themeBtn");
+function syncThemeBtn(){
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  themeBtn.setAttribute("aria-pressed", String(light));
+  themeBtn.innerHTML = light ? "☀ <span>Day shift · on</span>" : "☾ <span>Night shift · on</span>";
+  themeBtn.setAttribute("aria-label", light ? "Day shift is on. Switch to night shift dark theme" : "Night shift is on. Switch to day shift light theme");
+  if (window.__sceneTheme) window.__sceneTheme(light);
+}
 themeBtn.addEventListener("click", function(){
   var html = document.documentElement;
   var light = html.getAttribute("data-theme") !== "light";
   html.setAttribute("data-theme", light ? "light" : "dark");
-  themeBtn.setAttribute("aria-pressed", String(light));
-  themeBtn.innerHTML = light ? "☾ <span>Night shift</span>" : "☀ <span>Day shift</span>";
-  themeBtn.setAttribute("aria-label", light ? "Switch to night shift dark theme" : "Switch to day shift light theme");
+  try { localStorage.setItem("eigenarium-theme", light ? "light" : "dark"); } catch(e){}
+  syncThemeBtn();
   drawKnn();
+  window.dispatchEvent(new Event("resize"));
 });
+syncThemeBtn();
 
 /* ================= reveal + counters ================= */
 if (!reduced && "IntersectionObserver" in window){
@@ -1229,7 +1291,7 @@ function openRobot(id){
   document.getElementById("dlgName").textContent = r.name;
   document.getElementById("dlgDesc").textContent = r.desc;
   document.getElementById("dlgTeaches").textContent = r.teaches;
-  document.getElementById("dlgStatus").textContent = completed[r.id] ? "✓ Complete this session" : r.status;
+  document.getElementById("dlgStatus").textContent = completed[r.id] ? "✓ Workshop complete" : r.status;
   var go = document.getElementById("dlgGo");
   if (r.id === "kira"){ go.style.display = ""; go.textContent = "Open KIRA's workshop →"; go.href = "#workshop"; }
   else if (r.id === "eigen" || r.id === "vec"){ go.style.display = ""; go.textContent = "See the 3D island ↑"; go.href = "#atlas"; }
@@ -1290,7 +1352,7 @@ function initIsland(){
   } catch (e) { /* environment is optional */ }
 
   /* lights */
-  scene.add(new THREE.HemisphereLight(0xbdd0ff, 0x2a2140, 1.1));
+  var hemi = new THREE.HemisphereLight(0xbdd0ff, 0x2a2140, 1.1); scene.add(hemi);
   var sun = new THREE.DirectionalLight(0xffe3b3, 2.4);
   sun.position.set(22, 30, 14);
   sun.castShadow = qualityFull;
@@ -1305,6 +1367,20 @@ function initIsland(){
   var warm = new THREE.PointLight(0xe8b34b, softwareGL ? 0 : 60, 60, 1.8);
   warm.position.set(0, 9, 6);
   scene.add(warm);
+  window.__sceneTheme = function(light){
+    scene.fog.color.setHex(light ? 0xdfe6ff : 0x0d1330);
+    hemi.color.setHex(light ? 0xffffff : 0xbdd0ff);
+    hemi.groundColor.setHex(light ? 0xd8c9a3 : 0x2a2140);
+    hemi.intensity = light ? 1.55 : 1.1;
+    sun.color.setHex(light ? 0xfff2d8 : 0xffe3b3);
+    sun.intensity = light ? 3.1 : 2.4;
+    rim.intensity = light ? 0.45 : 0.9;
+    warm.intensity = (softwareGL || light) ? 0 : 60;
+    renderer.toneMappingExposure = light ? 1.28 : 1.12;
+    if (window.__starsMat) window.__starsMat.opacity = light ? 0.12 : 0.85;
+    if (typeof fireflies !== "undefined" && fireflies) fireflies.material.opacity = light ? 0.25 : 0.9;
+  };
+  window.__sceneTheme(document.documentElement.getAttribute("data-theme") === "light");
 
   function mat(color, rough, metal, extra){
     if (softwareGL) return new THREE.MeshLambertMaterial({color: color});
@@ -1334,24 +1410,25 @@ function initIsland(){
     return m;
   }
   function labelSprite(text, color, scale){
-    var c = document.createElement("canvas"); c.width = 384; c.height = 96;
+    var c = document.createElement("canvas"); c.width = 448; c.height = 112;
     var g = c.getContext("2d");
     g.fillStyle = "rgba(8,12,30,0.85)";
     g.strokeStyle = color; g.lineWidth = 4;
     var r = 40;
     g.beginPath();
-    g.moveTo(8+r,8); g.arcTo(376,8,376,88,r); g.arcTo(376,88,8,88,r);
-    g.arcTo(8,88,8,8,r); g.arcTo(8,8,376,8,r); g.closePath();
+    g.moveTo(8+r,8); g.arcTo(440,8,440,104,r); g.arcTo(440,104,8,104,r);
+    g.arcTo(8,104,8,8,r); g.arcTo(8,8,440,8,r); g.closePath();
     g.fill(); g.stroke();
     g.fillStyle = "#f6ecd9";
-    g.font = "600 40px 'IBM Plex Mono', monospace";
+    g.font = "600 46px 'IBM Plex Mono', monospace";
     g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText(text, 192, 50);
+    g.fillText(text, 224, 58);
     var tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
-    var sp = new THREE.Sprite(new THREE.SpriteMaterial({map: tex, transparent: true, depthWrite: false}));
-    var s = scale || 1;
-    sp.scale.set(3.4*s, 0.85*s, 1);
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({map: tex, transparent: true, depthWrite: false, depthTest: false, opacity: 0.96}));
+    sp.renderOrder = 20;
+    var s = (scale || 1) * 1.22;
+    sp.scale.set(3.6*s, 0.9*s, 1);
     return sp;
   }
   var labels = [];
@@ -1427,8 +1504,8 @@ function initIsland(){
     }
     var geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    var pts = new THREE.Points(geo, new THREE.PointsMaterial({size: 1.5, map: dotTex, transparent: true, opacity: 0.85, depthWrite: false, color: 0xf6ecd9}));
-    scene.add(pts);
+    var pts = new THREE.Points(geo, new THREE.PointsMaterial({size: 1.5, map: dotTex, transparent: true, opacity: document.documentElement.getAttribute("data-theme")==="light" ? 0.12 : 0.85, depthWrite: false, color: 0xf6ecd9}));
+    scene.add(pts); window.__starsMat = pts.material;
   })();
   var fireflies, fireBase;
   (function makeFireflies(){
@@ -1443,7 +1520,7 @@ function initIsland(){
     pos.set(fireBase);
     var geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    fireflies = new THREE.Points(geo, new THREE.PointsMaterial({size: 0.42, map: dotTex, transparent: true, opacity: 0.9, depthWrite: false, color: 0xffd98a, blending: THREE.AdditiveBlending}));
+    fireflies = new THREE.Points(geo, new THREE.PointsMaterial({size: 0.42, map: dotTex, transparent: true, opacity: document.documentElement.getAttribute("data-theme")==="light" ? 0.25 : 0.9, depthWrite: false, color: 0xffd98a, blending: THREE.AdditiveBlending}));
     world.add(fireflies);
   })();
 
@@ -1475,7 +1552,7 @@ function initIsland(){
     grp.add(rib);
     var rib2 = rib.clone(); rib2.rotation.y = Math.PI/2;
     grp.add(rib2);
-    addLabel(grp, d.label, d.css, d.r*0.94 + 1.5, 0.92);
+    addLabel(grp, d.label, d.css, d.r*0.94 + 2.6, 0.92);
     world.add(grp);
   });
 
@@ -1663,7 +1740,7 @@ function initIsland(){
   /* ---------- robots ---------- */
   var robotUnits = [];   /* {id, grp, head, armL, armR, ring, baseY, phase, extra} */
   var pickMeshes = [];
-  function makeRobot(id, name, x, z, colorHex, css, scale, faceY){
+  function makeRobot(id, name, x, z, colorHex, css, scale, faceY, labelDy){
     var grp = new THREE.Group();
     grp.position.set(x, 0, z);
     grp.scale.setScalar((scale || 1) * 1.14);
@@ -1729,7 +1806,7 @@ function initIsland(){
     var antTip = sph(0.13, glowMat(colorHex, 2.4), 0, 1.66, 0);
     antTip.castShadow = false;
     head.add(antTip);
-    addLabel(grp, name, css, 4.35, 0.95);
+    addLabel(grp, name, css, 4.35 + (labelDy || 0), 0.95);
     grp.traverse(function(o){
       if (o.isMesh){ o.userData.robotId = id; pickMeshes.push(o); }
     });
@@ -1741,7 +1818,7 @@ function initIsland(){
   }
 
   /* KIRA — spinning radar ring + sweep */
-  var kira = makeRobot("kira", "KIRA", -6.8, -1.2, 0x4fd8e8, "#4fd8e8", 1, 0.5);
+  var kira = makeRobot("kira", "KIRA", -6.8, -1.2, 0x4fd8e8, "#4fd8e8", 1, 0.5, 1.1);
   (function(){
     var radar = new THREE.Group(); radar.position.y = 3.15;
     var ringM = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.05, 8, 48), glowMat(0x4fd8e8, 1.9));
@@ -1764,7 +1841,7 @@ function initIsland(){
   })();
 
   /* SYLVA — tree robot */
-  var sylva = makeRobot("sylva", "SYLVA", 3.8, -9.8, 0x4ade80, "#4ade80", 1.05, -0.4);
+  var sylva = makeRobot("sylva", "SYLVA", 3.8, -9.8, 0x4ade80, "#4ade80", 1.05, -0.4, 2.2);
   (function(){
     var greens = [0x2e7d4f,0x3da35d,0x57b368,0x74c69d];
     var canopy = new THREE.Group(); canopy.position.y = 4.1;
@@ -1790,7 +1867,7 @@ function initIsland(){
   })();
 
   /* BAYES — orbiting probability orbs */
-  var bayes = makeRobot("bayes", "BAYES", -4.2, -10.6, 0xa78bfa, "#a78bfa", 1, 0.35);
+  var bayes = makeRobot("bayes", "BAYES", -4.2, -10.6, 0xa78bfa, "#a78bfa", 1, 0.35, 0.4);
   (function(){
     var orbs = new THREE.Group(); orbs.position.y = 2.6;
     var cols = [0xa78bfa,0x4fd8e8,0xfb7185,0xe8b34b,0x4ade80];
@@ -1816,7 +1893,7 @@ function initIsland(){
   })();
 
   /* NEURA — glass dome with neural nodes */
-  var neura = makeRobot("neura", "NEURA", 6.2, -4.6, 0xfb7185, "#fb7185", 0.95, -0.55);
+  var neura = makeRobot("neura", "NEURA", 6.2, -4.6, 0xfb7185, "#fb7185", 0.95, -0.55, 1.5);
   (function(){
     var dome = new THREE.Mesh(new THREE.SphereGeometry(0.95, 24, 16),
       new THREE.MeshBasicMaterial({color:0xfb7185, transparent:true, opacity:0.2, depthWrite:false, side:THREE.DoubleSide}));
@@ -1927,7 +2004,7 @@ function initIsland(){
   })();
 
   /* PICA — projection table */
-  var pica = makeRobot("pica", "PICA", 1.8, 2.2, 0x7dd3fc, "#7dd3fc", 0.95, 0.25);
+  var pica = makeRobot("pica", "PICA", 1.8, 2.2, 0x7dd3fc, "#7dd3fc", 0.95, 0.25, 0.9);
   (function(){
     var table = new THREE.Group(); table.position.set(2.15,0,0.4);
     table.add(cyl(1.15,0.85,0.75, mat(0x232c63,0.55,0.35), 0,0.38,0, 24));
@@ -2030,6 +2107,7 @@ function initIsland(){
     dispatchAgv.visible = true;
     dispatchBtn.disabled = true;
     dispatchBtn.textContent = "🚚 AGV en route…";
+    setStatus("<b>VEC AGV:</b> Dispatching — follow the gold AGV from the Data Port to the Warehouse.");
     lastInteract = performance.now();
   });
 
@@ -2252,7 +2330,8 @@ function initIsland(){
   function animate(){
     requestAnimationFrame(animate);
     var nowMs = performance.now();
-    var dt = Math.min(0.05, (nowMs - lastNow) / 1000);
+    var rawDt = (nowMs - lastNow) / 1000;
+    var dt = Math.min(0.05, rawDt);
     lastNow = nowMs;
     if (!heroVisible || document.hidden) return;
     var dtA = paused ? 0 : dt;
@@ -2311,7 +2390,7 @@ function initIsland(){
 
     /* dispatch run */
     if (dispatch.active){
-      dispatch.u += dtA * speedMul * 0.052;
+      dispatch.u += Math.min(1, rawDt) * speedMul * 0.075; /* real elapsed time: mission completes in ~14s even at low fps, and runs even if ambient motion is paused */
       var du = Math.min(1, dispatch.u);
       placeOnCurve(dispatchAgv, dispatchCurve, du, true);
       dispatchAgv.userData.wheels.forEach(function(w){ w.rotation.y += dtA * speedMul * 7; });
@@ -2329,7 +2408,8 @@ function initIsland(){
         dispatch.active = false;
         dispatchAgv.visible = false;
         dispatchBtn.disabled = false;
-        dispatchBtn.textContent = "🚚 Dispatch AGV";
+        dispatchBtn.textContent = "🚚 Dispatch AGV again";
+        setStatus("<b>Warehouse District:</b> Mission complete ✓ — crate delivered, shelves restocked. Press <b>Dispatch AGV again</b> to run the pipeline once more.");
       }
     }
 
@@ -2521,17 +2601,26 @@ function fitCanvas(cv){
   return {w:w, h:h, dpr:dpr};
 }
 var knnCanvas = document.getElementById("knnCanvas"), kctx = knnCanvas.getContext("2d");
-function toPx(x,y,w,h){ return [ (x-XMIN)/(XMAX-XMIN)*w, h - (y-YMIN)/(YMAX-YMIN)*h ]; }
-function toData(px,py,w,h){ return { x:XMIN + px/w*(XMAX-XMIN), y:YMIN + (1-py/h)*(YMAX-YMIN) }; }
+function knnRect(w,h){
+  var pad={l:46,r:16,t:16,b:40}, aw=w-pad.l-pad.r, ah=h-pad.t-pad.b;
+  var sx=aw/(XMAX-XMIN), sy=ah/(YMAX-YMIN), sc=Math.min(sx,sy);
+  var pw=sc*(XMAX-XMIN), ph=sc*(YMAX-YMIN);
+  return {x:pad.l+(aw-pw)/2, y:pad.t+(ah-ph)/2, w:pw, h:ph};
+}
+function toPx(x,y,w,h){ var r=knnRect(w,h);
+  return [ r.x + (x-XMIN)/(XMAX-XMIN)*r.w, r.y + r.h - (y-YMIN)/(YMAX-YMIN)*r.h ]; }
+function toData(px,py,w,h){ var r=knnRect(w,h);
+  return { x:XMIN + (px-r.x)/r.w*(XMAX-XMIN), y:YMIN + (1-(py-r.y)/r.h)*(YMAX-YMIN) }; }
 function drawKnn(){
   var fit = fitCanvas(knnCanvas);
   var ctx = kctx, w = fit.w, h = fit.h;
   ctx.setTransform(fit.dpr,0,0,fit.dpr,0,0);
   ctx.clearRect(0,0,w,h);
   var light = document.documentElement.getAttribute("data-theme")==="light";
-  var cell = 11;
-  for (var px=0; px<w; px+=cell){
-    for (var py=0; py<h; py+=cell){
+  var rect = knnRect(w,h);
+  var cell = 9;
+  for (var px=rect.x; px<rect.x+rect.w; px+=cell){
+    for (var py=rect.y; py<rect.y+rect.h; py+=cell){
       var d = toData(px+cell/2, py+cell/2, w, h);
       var pr = predict(d.x,d.y);
       var a = 0.06 + Math.abs(pr.probB - 0.5) * 0.34;
@@ -2541,11 +2630,22 @@ function drawKnn(){
       ctx.fillRect(px,py,cell,cell);
     }
   }
-  ctx.strokeStyle = light?"rgba(43,36,84,.25)":"rgba(246,236,217,.22)"; ctx.lineWidth=1;
+  ctx.strokeStyle = light?"rgba(43,36,84,.35)":"rgba(246,236,217,.3)"; ctx.lineWidth=1;
+  ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
   var o = toPx(0,0,w,h);
-  ctx.beginPath(); ctx.moveTo(0,o[1]); ctx.lineTo(w,o[1]); ctx.moveTo(o[0],0); ctx.lineTo(o[0],h); ctx.stroke();
-  ctx.fillStyle = light?"#6d6890":"#8b91b3"; ctx.font="12px 'IBM Plex Mono',monospace";
-  ctx.fillText("x₁ →", w-38, o[1]-8); ctx.fillText("x₂ ↑", o[0]+8, 16);
+  ctx.beginPath(); ctx.moveTo(rect.x,o[1]); ctx.lineTo(rect.x+rect.w,o[1]);
+  ctx.moveTo(o[0],rect.y); ctx.lineTo(o[0],rect.y+rect.h); ctx.stroke();
+  ctx.fillStyle = light?"#4c4770":"#b9bed6"; ctx.font="12px 'IBM Plex Mono',monospace"; ctx.textAlign="center";
+  [-1.5,-1,-0.5,0,0.5,1,1.5].forEach(function(v){ var q=toPx(v,YMIN,w,h);
+    ctx.fillText(v.toFixed(1), q[0], rect.y+rect.h+18); });
+  ctx.textAlign="right";
+  [-1,-0.5,0,0.5,1].forEach(function(v){ var q=toPx(XMIN,v,w,h);
+    ctx.fillText(v.toFixed(1), rect.x-7, q[1]+4); });
+  ctx.textAlign="center"; ctx.font="600 13px 'IBM Plex Mono',monospace";
+  ctx.fillText("feature x₁ →", rect.x+rect.w/2, h-6);
+  ctx.save(); ctx.translate(14, rect.y+rect.h/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText("feature x₂ →", 0, 0); ctx.restore();
+  ctx.textAlign="left";
   var pred = predict(knn.probe.x, knn.probe.y);
   var pp = toPx(knn.probe.x, knn.probe.y, w, h);
   pred.ns.forEach(function(n){
@@ -2581,9 +2681,10 @@ function updateMetrics(pred){
     "P(B) = " + pred.probB.toFixed(2) + " · vote " + pred.votes[pred.cls] + " of " + knn.k + " (A:" + pred.votes[0] + " · B:" + pred.votes[1] + ")";
   var gap = trainAcc - testAcc;
   var v = document.getElementById("validText");
-  if (gap > 0.12) v.textContent = "Stamp withheld. Train " + pct(trainAcc) + " vs test " + pct(testAcc) + " — a " + pct(gap) + " gap smells of memorisation. Raise k or lower the noise.";
-  else if (testAcc >= 0.9) v.textContent = "Approved ✓ Test accuracy " + pct(testAcc) + " with a healthy " + pct(gap) + " gap. This model may enter the Warehouse District.";
-  else if (testAcc >= 0.75) v.textContent = "Conditional pass. Test " + pct(testAcc) + ", gap " + pct(gap) + ". Try tuning k before I stamp it.";
+  var gapTxt = (gap >= 0 ? "+" : "−") + pct(Math.abs(gap)) + " (train − test)";
+  if (gap > 0.12) v.textContent = "Stamp withheld. Train " + pct(trainAcc) + " vs test " + pct(testAcc) + " — a signed gap of " + gapTxt + " smells of memorisation. Raise k or lower the noise.";
+  else if (testAcc >= 0.9) v.textContent = "Approved ✓ Test accuracy " + pct(testAcc) + " with a healthy signed gap of " + gapTxt + ". This model may enter the Warehouse District.";
+  else if (testAcc >= 0.75) v.textContent = "Conditional pass. Test " + pct(testAcc) + ", signed gap " + gapTxt + ". Try tuning k before I stamp it.";
   else v.textContent = "Rejected. Test accuracy " + pct(testAcc) + " is not fit for the Warehouse. Rework the workshop settings.";
 }
 function kiraLine(){
@@ -2716,9 +2817,11 @@ function drawSurface(){
   /* axis labels */
   var lx = project(1.08, -0.74, 0), ly = project(-1, 0.86, 0), lz = project(-1, -0.74, 1.12);
   ctx.fillStyle = "#b9bed6"; ctx.font = "13px 'IBM Plex Mono', monospace";
-  ctx.fillText("x₁", lx.sx, lx.sy);
-  ctx.fillText("x₂", ly.sx, ly.sy);
+  ctx.fillText("x₁ (" + XMIN.toFixed(1) + " … " + XMAX.toFixed(1) + ")", lx.sx, lx.sy);
+  ctx.fillText("x₂ (" + YMIN.toFixed(2) + " … " + YMAX.toFixed(2) + ")", ly.sx, ly.sy);
   ctx.fillText("P(B) ↑", lz.sx, lz.sy);
+  [0,0.5,1].forEach(function(zv){ var zp = project(-1, -0.74, zv);
+    ctx.fillText(zv.toFixed(1), zp.sx - 20, zp.sy + 4); });
   var zBase = project(-1, -0.74, 0), zTop = project(-1, -0.74, 1);
   ctx.strokeStyle = "rgba(246,236,217,.5)"; ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.moveTo(zBase.sx,zBase.sy); ctx.lineTo(zTop.sx,zTop.sy); ctx.stroke();
@@ -2860,7 +2963,7 @@ completeBtn.addEventListener("click", function(){
     delete completed.kira;
     completeBtn.textContent = "Mark workshop complete";
     completeBtn.setAttribute("aria-pressed","false");
-    document.getElementById("completeNote").textContent = "Lights up KIRA's workshop on the family index for this session.";
+    document.getElementById("completeNote").textContent = "Saved on this device; lights up KIRA's workshop in the family index and Atlas.";
   } else {
     completed.kira = true;
     completeBtn.textContent = "✓ KIRA's workshop complete";
@@ -2877,7 +2980,7 @@ var rubricGrid = document.getElementById("rubricGrid");
 RUBRIC.forEach(function(r, i){
   var b = document.createElement("button");
   b.className = "rubric reveal"; b.id = "rubric-" + i;
-  b.setAttribute("aria-label", r.name + ", " + r.marks + " marks. Preview evidence.");
+  b.setAttribute("aria-label", r.name + ", " + r.marks + " marks");
   b.innerHTML = '<span class="marks">' + r.marks + '<small> marks</small></span><h3>' + esc(r.name) + '</h3><p>' + esc(r.ev) + '</p>';
   b.addEventListener("click", function(){ showTour(i); });
   rubricGrid.appendChild(b);
@@ -2910,10 +3013,19 @@ function showTour(i){
   document.getElementById("tourBody").textContent = RUBRIC[i].ev;
   document.getElementById("tourNext").disabled = i >= RUBRIC.length - 1;
   document.getElementById("tourNext").textContent = i >= RUBRIC.length - 1 ? "Tour complete ✓" : "Next criterion →";
+  var back = document.getElementById("tourBack");
+  if (back) back.disabled = i <= 0;
+  var prog = document.getElementById("tourProgress");
+  if (prog){ prog.setAttribute("aria-valuenow", String(i+1));
+    prog.firstElementChild.style.width = ((i+1)/RUBRIC.length*100) + "%"; }
+  document.getElementById("tourStart").textContent = "↻ Restart tour";
 }
 document.getElementById("tourStart").addEventListener("click", function(){ showTour(0); });
 document.getElementById("tourNext").addEventListener("click", function(){
   if (tourIdx < RUBRIC.length - 1) showTour(tourIdx + 1);
+});
+document.getElementById("tourBack").addEventListener("click", function(){
+  if (tourIdx > 0) showTour(tourIdx - 1);
 });
 
 /* ================= init / resize ================= */
@@ -3030,20 +3142,41 @@ function forestModel(X,y,nTrees,maxDepth,seed){
   }};
 }
 function svmModel(X,y,C,gamma,steps){
-  /* Pegasos-style subgradient on RBF kernel expansion (dual coefficients) */
-  var n=X.length,alpha=new Array(n).fill(0),b=0,lambda=1/Math.max(0.05,C);
+  /* RBF kernel SVM trained by simplified SMO (Platt) — sparse support vectors.
+     steps is accepted for call-site compatibility; SMO runs to KKT tolerance. */
+  C=C||2.5;gamma=gamma||0.25;
+  var n=X.length,alpha=new Array(n).fill(0),b=0;
+  var yy=y.map(function(v){return v?1:-1;});
   function K(a,bb){var s=0;for(var j=0;j<a.length;j++)s+=(a[j]-bb[j])*(a[j]-bb[j]);return Math.exp(-gamma*s);}
-  var rng=mulberry32(99);
-  for(var step=1;step<=(steps||650);step++){
-    var i=Math.floor(rng()*n),eta=1/(lambda*step);
-    var f=b;for(var j=0;j<n;j++)if(alpha[j]!==0)f+=alpha[j]*(y[j]?1:-1)*K(X[j],X[i]);
-    var yi=y[i]?1:-1;
-    for(var j2=0;j2<n;j2++)alpha[j2]*=(1-eta*lambda);
-    if(yi*f<1){alpha[i]+=eta; b+=eta*yi*0.1;}
+  var Km=[];for(var i=0;i<n;i++){Km.push([]);for(var j=0;j<n;j++)Km[i].push(K(X[i],X[j]));}
+  function f(i){var s=b;for(var j=0;j<n;j++)if(alpha[j]>0)s+=alpha[j]*yy[j]*Km[j][i];return s;}
+  var rng=mulberry32(99),passes=0,iter=0;
+  while(passes<12&&iter<400){
+    iter++;var changed=0;
+    for(var i2=0;i2<n;i2++){
+      var Ei=f(i2)-yy[i2];
+      if(!((yy[i2]*Ei<-0.001&&alpha[i2]<C)||(yy[i2]*Ei>0.001&&alpha[i2]>0)))continue;
+      var j2=i2;while(j2===i2)j2=Math.floor(rng()*n);
+      var Ej=f(j2)-yy[j2],ai=alpha[i2],aj=alpha[j2],L,H;
+      if(yy[i2]!==yy[j2]){L=Math.max(0,aj-ai);H=Math.min(C,C+aj-ai);}
+      else{L=Math.max(0,ai+aj-C);H=Math.min(C,ai+aj);}
+      if(L>=H)continue;
+      var eta=2*Km[i2][j2]-Km[i2][i2]-Km[j2][j2];
+      if(eta>=0)continue;
+      var ajNew=Math.max(L,Math.min(H,aj-yy[j2]*(Ei-Ej)/eta));
+      if(Math.abs(ajNew-aj)<1e-6)continue;
+      var aiNew=ai+yy[i2]*yy[j2]*(aj-ajNew);
+      var b1=b-Ei-yy[i2]*(aiNew-ai)*Km[i2][i2]-yy[j2]*(ajNew-aj)*Km[i2][j2];
+      var b2=b-Ej-yy[i2]*(aiNew-ai)*Km[i2][j2]-yy[j2]*(ajNew-aj)*Km[j2][j2];
+      alpha[i2]=aiNew;alpha[j2]=ajNew;
+      if(aiNew>0&&aiNew<C)b=b1;else if(ajNew>0&&ajNew<C)b=b2;else b=(b1+b2)/2;
+      changed++;
+    }
+    passes=changed?0:passes+1;
   }
-  var sv=X.map(function(xi,i){return {x:xi,a:alpha[i],y:y[i]};}).filter(function(s){return Math.abs(s.a)>0.01;});
+  var sv=X.map(function(xi,i){return {x:xi,a:alpha[i],y:y[i]};}).filter(function(s){return s.a>1e-4;});
   return {name:"SVM (RBF)",support:sv,decision:function(x){
-      var f=b;sv.forEach(function(s){f+=s.a*(s.y?1:-1)*K(s.x,x);});return f;},
+      var s=b;sv.forEach(function(v){s+=v.a*(v.y?1:-1)*K(v.x,x);});return s;},
     score:function(x){return sigmoid(this.decision(x)*1.6);}};
 }
 function metricsFrom(scores,labels,thr){
@@ -3069,7 +3202,7 @@ function trainSix(train,seed,light){
     nbModel(d.X,d.y),
     treeModel(d.X,d.y,5,3),
     forestModel(d.X,d.y,light?15:31,6,seed),
-    svmModel(d.X,d.y,2.5,0.35,light?380:650)
+    svmModel(d.X,d.y,2.5,0.25)
   ];
 }
 function evalModel(model,pts,thr){
@@ -3143,11 +3276,11 @@ function pct1(v){return (v*100).toFixed(1)+"%";}
 
 /* ================= districts & topics ================= */
 var DISTRICTS5=[
- {id:"foundations",name:"Foundations District",color:"#4fd8e8",tag:"District 01",desc:"What learning is, the mathematics under it, how data becomes vectors, and the scikit-learn workbench."},
- {id:"data",name:"Data District",color:"#4ade80",tag:"District 02",desc:"Acquire crates, wash them, engineer features — without leaking the future into the past."},
- {id:"algorithms",name:"Algorithms District",color:"#a78bfa",tag:"District 03",desc:"Twelve workshops, twelve resident robots: neighbours, probabilities, lines, borders, trees, maps, flocks and relay squads."},
- {id:"evaluation",name:"Evaluation District",color:"#e8b34b",tag:"District 04",desc:"JUDGE VALID's Quality Hall: training discipline, validation, metrics and the overfitting gap."},
- {id:"applications",name:"Applications District",color:"#fb7185",tag:"District 05",desc:"Models at work: the FMCG warehouse, industrial inventory, markets and risk — with honest limits."}
+ {id:"foundations",name:"Foundations District",color:"#4fd8e8",tag:"District 01 · Topics 1–4",desc:"What learning is, the mathematics under it, how data becomes vectors, and the scikit-learn workbench. Four workshops, hosted by EIGEN (×2), NEURA and the VEC fleet."},
+ {id:"data",name:"Data District",color:"#4ade80",tag:"District 02 · Topics 5–7",desc:"Acquire crates, wash them, engineer features — without leaking the future into the past. Three workshops, hosted by the VEC fleet (×2) and PICA."},
+ {id:"evaluation",name:"Evaluation District",color:"#e8b34b",tag:"District 03 · Topic 8",desc:"JUDGE VALID's Quality Hall, placed before the algorithms on purpose: training discipline, validation, metrics and the overfitting gap — the rules every later workshop is judged by. One workshop, one inspector."},
+ {id:"algorithms",name:"Algorithms District",color:"#a78bfa",tag:"District 04 · Topics 9–18",desc:"Ten workshops hosted by seven resident robots — LOGI, SYLVA and PICA each host two in this district (PICA hosts a third in Data), by design: one robot, several machines. Neighbours, probabilities, lines, borders, trees, maps and flocks."},
+ {id:"applications",name:"Applications District",color:"#fb7185",tag:"District 05 · Topics 19–20",desc:"Capstone applications: HOG face detection and gradient boosting, then the FMCG warehouse project where the methods go to work — with honest limits. Two workshops, hosted by HOG-EYE and the RELAY team."}
 ];
 function T(n,id,title,district,robot,lab,diff,mins,blurb,question,derive,formula,worked,brk,judge,code,quiz){
  return {n:n,id:id,title:title,district:district,robot:robot,lab:lab,diff:diff,mins:mins,blurb:blurb,
@@ -3166,9 +3299,9 @@ T(1,"intro-ml","Introduction to ML","foundations","eigen","intro","Beginner",18,
  "from sklearn.model_selection import train_test_split\nX_tr, X_te, y_tr, y_te = train_test_split(\n    X, y, test_size=0.3, stratify=y, random_state=42)",
  [Q("What makes a score evidence of learning?",["High training accuracy","Accuracy on unseen, held-out data","A complex model"],1,"Generalisation to unseen data is the definition of learning here."),
   Q("Clustering customers without labels is…",["Supervised","Unsupervised","Reinforcement"],1,"No labels: structure discovery is unsupervised.")]),
-T(2,"maths","Mathematical Foundations","foundations","eigen","grad","Intermediate",25,
+T(2,"maths","Mathematical Foundations","foundations","neura","grad","Intermediate",25,
  "Vectors, gradients, probability — the rails every AGV in the Commonwealth drives on.",
- "EIGEN asks: which direction should a robot step to make its error smaller fastest?",
+ "NEURA asks: which direction should I step to make my error smaller fastest — and how big should the step be?",
  "Linear algebra gives vectors, matrices and eigenvectors (directions a transformation only stretches). Calculus gives the gradient ∇f — the direction of steepest ascent — so descent steps against it. Probability gives expectation, variance and Bayes' rule. Optimisation ties them together: most ML training is gradient descent on a loss.",
  "θ ← θ − η·∇L(θ)        A·v = λ·v",
  "For f(x)=x², ∇f=2x. At x=3 with η=0.1: x←3−0.6=2.4, then 1.92, 1.54… converging to 0. With η=1.2 it diverges: 3→−4.2→5.9…",
@@ -3246,7 +3379,7 @@ T(8,"validation","Model Training & Validation","evaluation","valid","validation"
 T(9,"knn","k-Nearest Neighbours","algorithms","kira","knn","Beginner",22,
  "KIRA's workshop: lazy learning, distance, voting, bias–variance in k.",
  "KIRA asks: show me your neighbours — why learn a formula at all?",
- "k-NN stores training points and predicts by majority vote of the k closest under a distance metric. Small k: jagged boundary, high variance. Large k: smooth boundary, high bias. Scaling is mandatory; prediction cost grows with dataset size.",
+ "k-NN stores training points and predicts by majority vote of the k closest under a distance metric. Small k: jagged boundary, high variance. Large k: smooth boundary, high bias. Scaling usually matters because Euclidean distance lets large-unit features dominate — unless the raw units already encode the right importance; prediction cost grows with dataset size.",
  "ŷ = majority{ yᵢ : xᵢ ∈ Nₖ(x) }",
  "Probe at (0,0) with neighbours labelled A,A,B,A,B: k=5 votes A (3–2), P(A)=0.6. The full KIRA workshop on the home page adds a draggable probe and 3D surface.",
  "k=1 memorises noise; huge k steamrollers structure; unscaled features hijack distance; high dimensions make all distances similar (curse of dimensionality).",
@@ -3353,7 +3486,7 @@ T(18,"kmeans","k-Means Clustering","algorithms","shep","kmeans","Intermediate",2
  "from sklearn.cluster import KMeans\nkm = KMeans(n_clusters=3, n_init=10, random_state=42).fit(X)",
  [Q("Each k-means iteration guarantees inertia…",["Increases","Does not increase","Stays equal"],1,"Assignment + update both descend the objective."),
   Q("k-means clusters tend to be…",["Moon-shaped","Spherical, similar-sized","Labelled"],1,"Voronoi cells around centroids are convex.")]),
-T(19,"face-detection","Face Detection (HOG)","algorithms","hogeye","hog","Advanced",28,
+T(19,"face-detection","Face Detection (HOG)","applications","hogeye","hog","Advanced",28,
  "HOG-EYE reads edges, not identities: gradients, cells, sliding windows.",
  "HOG-EYE asks: how can a drone find a face without knowing whose it is?",
  "Histogram of Oriented Gradients summarises edge directions in small cells, normalised over blocks — a shape descriptor robust to lighting. A sliding window scores each position (classically with a linear SVM); non-maximum suppression keeps the best box. Detection ≠ identification.",
@@ -3364,7 +3497,7 @@ T(19,"face-detection","Face Detection (HOG)","algorithms","hogeye","hog","Advanc
  "# OpenCV HOG + SVM detector (concept)\nhog = cv2.HOGDescriptor()\nhog.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())\nboxes, weights = hog.detectMultiScale(img)",
  [Q("HOG features describe…",["Pixel colours","Edge orientation histograms","Identity embeddings"],1,"Gradient directions summarise shape."),
   Q("Non-maximum suppression…",["Blurs the image","Keeps the best box among overlapping detections","Trains the SVM"],1,"It removes duplicate overlapping boxes.")]),
-T(20,"gradient-boosting","Gradient Boosting","algorithms","relay","boosting","Advanced",28,
+T(20,"gradient-boosting","Gradient Boosting","applications","relay","boosting","Advanced",28,
  "The RELAY squad: weak trees correcting each other's residuals, round by round.",
  "RELAY asks: if each runner only fixes the last runner's mistakes, how far can the team go?",
  "Gradient boosting builds an additive model: each new tree fits the negative gradient (residuals for squared loss) of the current ensemble, scaled by a learning rate. Small depth + shrinkage + many rounds = strong tabular performance.",
@@ -3420,11 +3553,15 @@ function boundaryLab(lab,makeModel,extra){
   lab.draw=function(){
     var c=lab.ctx(),pts=genShape(lab.state.shape||"moons",240,lab.state.noise,lab.state.seed||42);
     var sp=splitPts(pts,0.7,7),model=makeModel(sp.train,lab.state);
-    drawBoundary(c.g,c.w,c.h,function(x){return model.score(x);},DOM,44);
-    axes(c.g,c.w,c.h,DOM);drawPts(c.g,c.w,c.h,sp.train,DOM,false);drawPts(c.g,c.w,c.h,sp.test,DOM,true);
+    drawBoundary(c.g,c.w,c.h,function(x){return model.score(x);},DOM,60);
+    axes(c.g,c.w,c.h,DOM,{legend:[
+      {color:"#4fd8e8",label:"Class A train"},{color:"#fb7185",label:"Class B train"},
+      {color:"#4fd8e8",label:"test (ring)",ring:true}]});
+    drawPts(c.g,c.w,c.h,sp.train,DOM,false);drawPts(c.g,c.w,c.h,sp.test,DOM,true);
     var tr=evalModel(model,sp.train),te=evalModel(model,sp.test);
+    var gap=tr.acc-te.acc;
     lab.say("<b>"+esc(model.name)+"</b> · train "+pct1(tr.acc)+" · sealed test <b>"+pct1(te.acc)+"</b> · AUC "+te.auc.toFixed(3)+
-      " · gap "+pct1(Math.abs(tr.acc-te.acc))+(extra?extra(model,lab.state):""));
+      " · signed gap "+(gap>=0?"+":"−")+pct1(Math.abs(gap))+" (train − test)"+(extra?extra(model,lab.state):""));
     lab._model=model;lab._split=sp;
   };
 }
@@ -3458,12 +3595,20 @@ grad:function(lab){
     for(var r=0.4;r<3.4;r+=0.45){g.strokeStyle=themeGrid();g.beginPath();
       for(var a=0;a<=64;a++){var th=a/64*Math.PI*2;var q=pxOf(Math.cos(th)*r,Math.sin(th)*r/Math.sqrt(3),c.w,c.h,DOM);
         if(a===0)g.moveTo(q[0],q[1]);else g.lineTo(q[0],q[1]);}g.stroke();}
-    axes(g,c.w,c.h,DOM);
+    axes(g,c.w,c.h,DOM,{xlab:"θ₁ →",ylab:"θ₂ →",legend:[
+      {color:"#8b91b3",label:"contours f(θ)=θ₁²+3θ₂²",line:true},
+      {color:"#e8b34b",label:"descent path",line:true}]});
     g.strokeStyle="#e8b34b";g.lineWidth=2.6;g.beginPath();
-    path.forEach(function(p,i){var q=pxOf(p[0],p[1],c.w,c.h,DOM);if(i===0)g.moveTo(q[0],q[1]);else g.lineTo(q[0],q[1]);});g.stroke();
-    var q=pxOf(pos.x,pos.y,c.w,c.h,DOM);
+    path.forEach(function(p,i){var q=pxOf(clamp(p[0],-3.4,3.4),clamp(p[1],-3.4,3.4),c.w,c.h,DOM);if(i===0)g.moveTo(q[0],q[1]);else g.lineTo(q[0],q[1]);});g.stroke();
+    g.font="600 11.5px IBM Plex Mono,monospace";g.fillStyle=themeInk();
+    path.forEach(function(p,i){
+      if(i!==0&&i!==path.length-1&&i%5!==0)return;
+      var q=pxOf(clamp(p[0],-3.4,3.4),clamp(p[1],-3.4,3.4),c.w,c.h,DOM);
+      g.fillStyle="#e8b34b";g.beginPath();g.arc(q[0],q[1],3.6,0,Math.PI*2);g.fill();
+      g.fillStyle=themeInk();g.fillText(String(i),q[0]+7,q[1]-6);});
+    var q=pxOf(clamp(pos.x,-3.4,3.4),clamp(pos.y,-3.4,3.4),c.w,c.h,DOM);
     g.fillStyle="#e8b34b";g.beginPath();g.arc(q[0],q[1],8,0,Math.PI*2);g.fill();
-    g.fillStyle=themeInk();g.font="600 13px IBM Plex Mono,monospace";g.fillText("θ",q[0]+12,q[1]+4);
+    g.fillStyle=themeInk();g.font="600 13px IBM Plex Mono,monospace";g.fillText("θ (step "+steps+")",q[0]+12,q[1]+4);
     var diverged=f(pos.x,pos.y)>f(2.6,1.8);
     lab.say("θ = ("+pos.x.toFixed(3)+", "+pos.y.toFixed(3)+") · loss f = <b>"+f(pos.x,pos.y).toFixed(4)+"</b> · steps "+steps+
       (diverged?" · <b>DIVERGING</b> — η too large for the steep y-direction (stability needs η &lt; 1/3).":
@@ -3477,7 +3622,7 @@ repr:function(lab){
   lab.draw=function(){
     var c=lab.ctx(),rng=mulberry32(11),pts=[];
     for(var i=0;i<70;i++){var lab2=i%2;pts.push({x:(lab2?1.1:-1.1)+gauss(rng)*0.75,y:(lab2?-0.8:0.8)+gauss(rng)*0.75,label:lab2});}
-    axes(c.g,c.w,c.h,DOM);drawPts(c.g,c.w,c.h,pts,DOM,false);
+    axes(c.g,c.w,c.h,DOM,{legend:[{color:"#4fd8e8",label:"Class A"},{color:"#fb7185",label:"Class B"},{color:"#e8b34b",label:"probe + 5 neighbours"}]});drawPts(c.g,c.w,c.h,pts,DOM,false);
     var probe={x:lab.state.px,y:lab.state.py};
     var sorted=pts.slice().sort(function(a,b){
       var wa=lab.state.scale==="raw"?40:1;
@@ -3506,14 +3651,14 @@ sklearn:function(lab){
           Math.max.apply(null,X.map(function(r){return r[1];}))-Math.min.apply(null,X.map(function(r){return r[1];}))];
       X=X.map(function(r){return [(r[0]-mu[0])/sc[0],(r[1]-mu[1])/sc[1]];});
       var inner=s.model==="logreg"?logregModel(X,d.y,{}):s.model==="tree"?treeModel(X,d.y,5,3):
-        s.model==="svm"?svmModel(X,d.y,2.5,0.5):knnModel(X,d.y,5);
+        s.model==="svm"?svmModel(X,d.y,2.5,0.25):knnModel(X,d.y,5);
       return {name:"Pipeline",score:function(x){return inner.score([(x[0]-mu[0])/sc[0],(x[1]-mu[1])/sc[1]]);}};
     }
     return s.model==="logreg"?logregModel(X,d.y,{}):s.model==="tree"?treeModel(X,d.y,5,3):
-      s.model==="svm"?svmModel(X,d.y,2.5,0.35):knnModel(X,d.y,5);
+      s.model==="svm"?svmModel(X,d.y,2.5,0.25):knnModel(X,d.y,5);
   },function(m,s){
     var code="Pipeline([('scale', "+(s.scaler==="standard"?"StandardScaler()":s.scaler==="minmax"?"MinMaxScaler()":"'passthrough'")+
-      "), ('clf', "+({knn:"KNeighborsClassifier(5)",logreg:"LogisticRegression()",tree:"DecisionTreeClassifier(max_depth=5)",svm:"SVC()"})[s.model]+")])";
+      "), ('clf', "+({knn:"KNeighborsClassifier(5)",logreg:"LogisticRegression()",tree:"DecisionTreeClassifier(max_depth=5)",svm:"SVC(C=2.5, gamma=0.25)"})[s.model]+")])";
     return "<br><span style='font-size:.85em'>"+esc(code)+"</span>";
   });
 },
@@ -3559,12 +3704,24 @@ wrangle:function(lab){
         pts.forEach(function(p){p[k]=lab.state.scale==="standard"?(p[k]-mu)/s:((p[k]-mn)/(mx-mn)-0.5)*4;});
       });
     }
-    var c=lab.ctx();axes(c.g,c.w,c.h,DOM);
+    var c=lab.ctx();axes(c.g,c.w,c.h,DOM,{legend:[
+      {color:"#4fd8e8",label:"Class A"},{color:"#fb7185",label:"Class B"}],
+      xlab:lab.state.scale==="none"?"x₁ (raw units) →":"x₁ ("+lab.state.scale+" scaled) →",
+      ylab:lab.state.scale==="none"?"x₂ (raw units) →":"x₂ ("+lab.state.scale+" scaled) →"});
     drawPts(c.g,c.w,c.h,pts.filter(function(p){return Math.abs(p.x)<=3.4&&Math.abs(p.y)<=3.4;}),DOM,false);
     var off=pts.filter(function(p){return Math.abs(p.x)>3.4||Math.abs(p.y)>3.4;}).length;
-    lab.say("Kept <b>"+pts.length+"/120</b> crates · imputed x="+fx.toFixed(2)+", y="+fy.toFixed(2)+
-      (off?" · "+off+" crate(s) off-chart (the outlier — investigate, don't silently delete)":"")+
-      (lab.state.impute==="mean"?" · mean fill is dragged by the outlier crate.":""));
+    var nMiss=miss.filter(function(p){return p.x===null||p.y===null;}).length;
+    var msg;
+    if(lab.state.impute==="drop"){
+      msg="Kept <b>"+pts.length+" / 120</b> crates · dropped "+(120-pts.length)+" rows with missing values ("+nMiss+" rows had a gap) · <b>no imputation performed</b> — dropped crates are gone, which can bias the sample if missingness is not random.";
+    }else{
+      msg="Kept <b>"+pts.length+" / 120</b> crates · "+nMiss+" rows had missing values, imputed with the "+lab.state.impute+
+        " of the observed crates: x-fill = "+fx.toFixed(2)+", y-fill = "+fy.toFixed(2)+" (raw units, before scaling)"+
+        (lab.state.scale==="standard"?" · after StandardScaler those fills sit near z = 0, the centre of each feature — a filled crate looks perfectly average, which is exactly the assumption to question.":
+         lab.state.scale==="minmax"?" · after MinMaxScaler the fills land mid-range.":"")+
+        (lab.state.impute==="mean"?" · Mean fill is dragged by the outlier crate; median resists it.":"");
+    }
+    lab.say(msg+(off?" · "+off+" crate(s) off-chart (the outlier — investigate, don't silently delete).":""));
   };
 },
 features:function(lab){
@@ -3589,7 +3746,8 @@ features:function(lab){
     var ybar=mean(pts.map(function(p){return p[1];}));
     var ssRes=pts.reduce(function(s,p){return s+Math.pow(p[1]-pred(p[0]),2);},0);
     var ssTot=pts.reduce(function(s,p){return s+Math.pow(p[1]-ybar,2);},0);
-    var c=lab.ctx();axes(c.g,c.w,c.h,DOM);
+    var c=lab.ctx();axes(c.g,c.w,c.h,DOM,{xlab:"x →",ylab:"y →",legend:[
+      {color:"#4fd8e8",label:"observed"},{color:"#e8b34b",label:"linear model fit",line:true}]});
     pts.forEach(function(p){var q=pxOf(p[0],clamp(p[1],-3.4,3.4),c.w,c.h,DOM);
       c.g.fillStyle="#4fd8e8";c.g.beginPath();c.g.arc(q[0],q[1],4,0,Math.PI*2);c.g.fill();});
     c.g.strokeStyle="#e8b34b";c.g.lineWidth=3;c.g.beginPath();
@@ -3614,22 +3772,68 @@ validation:function(lab){
     lineChart(c.g,c.w,c.h,[
       {label:"Train accuracy",color:"#4fd8e8",dots:true,pts:[[0,tr.acc],[1,tr.acc]]},
       {label:"Test accuracy",color:"#fb7185",dots:true,pts:[[0,te.acc],[1,te.acc]]}],
-      "","accuracy");
+      "same model, two lanes","accuracy",{xticks:[0,1],xtickLabels:{0:"train lane",1:"sealed test lane"}});
     var gap=tr.acc-te.acc;
-    lab.say("Train <b>"+pct1(tr.acc)+"</b> · test <b>"+pct1(te.acc)+"</b> · gap "+pct1(gap)+
+    lab.say("Train <b>"+pct1(tr.acc)+"</b> · test <b>"+pct1(te.acc)+"</b> · signed gap "+(gap>=0?"+":"−")+pct1(Math.abs(gap))+" (train − test)"+
       (lab.state.leak==="on"?" · <b>LEAKAGE:</b> test crates were in the neighbour store — score inflated, VALID rejects. 🚨":
        gap>0.12?" · VALID flags overfitting (gap &gt; 12 pts).":" · gap healthy."));
   };
 },
 knn:function(lab){
-  lab.slider("k","Neighbours k",1,31,2,5,function(v){return "k="+v;});
-  lab.slider("noise","Noise",0,0.5,0.01,0.18,function(v){return v.toFixed(2);});
-  lab.select("shape","Dataset (synthetic)",[["moons","Two moons"],["blobs","Two blobs"],["circles","Two circles"]],"moons");
-  lab.state.seed=42;
-  lab.button("Open KIRA's full workshop (probe + 3D surface) ↑",function(){location.hash="#workshop";});
-  boundaryLab(lab,function(train,s){var d=XY(train);return knnModel(d.X,d.y,s.k);},
-    function(m,s){return s.k===1?" · k=1: KIRA copies her single nearest neighbour — noisy!":
-      s.k>=21?" · large k: smooth vote, structure steamrollered.":"";});
+  /* Canonical KIRA: this IS the home workshop lab — shared state, same 180
+     seeded crates, same settings, same metrics. One KIRA, one dataset. */
+  lab.state.k=knn.k;lab.state.noise=knn.noise;lab.state.shape=knn.shape;
+  var kIn=lab.slider("k","Neighbours k",1,31,2,knn.k,function(v){return "k="+v;});
+  var nIn=lab.slider("noise","Noise",0,0.45,0.01,knn.noise,function(v){return v.toFixed(2);});
+  lab.select("shape","Dataset (synthetic)",[["moons","Two moons"],["blobs","Two blobs"]],knn.shape);
+  lab.button("Open KIRA's home workshop (probe + 3D surface) ↑",function(){location.hash="#workshop";});
+  lab.draw=function(){
+    knn.k=lab.state.k;knn.noise=lab.state.noise;
+    if(lab.state.shape!==knn.shape){knn.shape=lab.state.shape;genData();}
+    else applyNoise();
+    var c=lab.ctx(),dom=[XMIN,XMAX];
+    /* boundary from the canonical predict() over the canonical domain */
+    var r=plotRect(c.w,c.h),res=56,cw=r.s/res,ch=r.s/res;
+    for(var i=0;i<res;i++)for(var j=0;j<res;j++){
+      var x=XMIN+(i+0.5)/res*(XMAX-XMIN);
+      var y=XMIN+(1-(j+0.5)/res)*(XMAX-XMIN); /* same square domain as pxOf */
+      var pr=predict(x,y),a=0.08+Math.abs(pr.probB-0.5)*0.5;
+      c.g.fillStyle=pr.cls===0?"rgba(79,216,232,"+a+")":"rgba(251,113,133,"+a+")";
+      c.g.fillRect(r.x+i*cw,r.y+j*ch,cw+1,ch+1);
+    }
+    axes(c.g,c.w,c.h,dom,{ticks:[[-1.5,"-1.5"],[-1,"-1"],[-0.5,"-0.5"],[0,"0"],[0.5,"0.5"],[1,"1"],[1.5,"1.5"]],
+      legend:[{color:"#4fd8e8",label:"Class A train"},{color:"#fb7185",label:"Class B train"},
+              {color:"#4fd8e8",label:"test (ring)",ring:true},{color:"#e8b34b",label:"probe"}]});
+    function dot(p,ring){
+      var q=pxOf(p.x,p.y,c.w,c.h,dom);
+      c.g.beginPath();c.g.arc(q[0],q[1],ring?6:4.6,0,Math.PI*2);
+      if(ring){c.g.strokeStyle=p.cls?"#fb7185":"#4fd8e8";c.g.lineWidth=2.4;c.g.stroke();}
+      else{c.g.fillStyle=p.cls?"#fb7185":"#4fd8e8";c.g.fill();c.g.strokeStyle="rgba(10,15,36,.55)";c.g.lineWidth=1;c.g.stroke();}
+    }
+    knn.train.forEach(function(p){dot(p,false);});
+    knn.test.forEach(function(p){dot(p,true);});
+    var pred=predict(knn.probe.x,knn.probe.y);
+    var pp=pxOf(knn.probe.x,knn.probe.y,c.w,c.h,dom);
+    pred.ns.forEach(function(n){var q=pxOf(n.p.x,n.p.y,c.w,c.h,dom);
+      c.g.strokeStyle="rgba(232,179,75,.85)";c.g.lineWidth=1.8;
+      c.g.beginPath();c.g.moveTo(pp[0],pp[1]);c.g.lineTo(q[0],q[1]);c.g.stroke();});
+    c.g.beginPath();c.g.arc(pp[0],pp[1],10,0,Math.PI*2);
+    c.g.fillStyle="#e8b34b";c.g.fill();c.g.strokeStyle="#241a05";c.g.lineWidth=2.2;c.g.stroke();
+    var tr=accuracy(knn.train),te=accuracy(knn.test),gap=tr-te;
+    lab.say("<b>KIRA · k-NN (canonical lab)</b> · train "+pct1(tr)+" · sealed test <b>"+pct1(te)+"</b>"+
+      " · signed gap "+(gap>=0?"+":"−")+pct1(Math.abs(gap))+" (train − test)"+
+      " · 180 seeded crates (seed "+knn.seed+"), 126 train / 54 test, k="+knn.k+", noise "+knn.noise.toFixed(2)+
+      " — identical settings and metrics to the home workshop."+
+      (knn.k===1?" k=1: KIRA copies her single nearest neighbour — noisy!":
+       knn.k>=21?" Large k: smooth vote, structure steamrollered.":""));
+    /* keep the home workshop in sync */
+    var kr=document.getElementById("kRange"),nr=document.getElementById("noiseRange");
+    if(kr){kr.value=knn.k;document.getElementById("kOut").textContent="k = "+knn.k;}
+    if(nr){nr.value=knn.noise;document.getElementById("noiseOut").textContent=knn.noise.toFixed(2);}
+    document.getElementById("shapeMoons").setAttribute("aria-pressed",String(knn.shape==="moons"));
+    document.getElementById("shapeBlobs").setAttribute("aria-pressed",String(knn.shape==="blobs"));
+    kiraLine();refreshSurface();drawKnn();
+  };
 },
 bayes:function(lab){
   lab.slider("prior","Prior P(spam)",0.02,0.9,0.01,0.3,function(v){return pct1(v);});
@@ -3640,7 +3844,15 @@ bayes:function(lab){
     var p=lab.state.prior,ls=lab.state.likeS,lh=lab.state.likeH,n=lab.state.words;
     var post=1/(1+((1-p)/p)*Math.pow(lh/ls,n));
     var c=lab.ctx(),g=c.g;
-    var bars=[["Prior",p,"#a78bfa"],["Posterior",post,"#e8b34b"]];
+    g.strokeStyle=themeGrid();g.fillStyle=themeInk();g.font="11px IBM Plex Mono,monospace";
+    [0,0.25,0.5,0.75,1].forEach(function(v){
+      var y=c.h-60-v*(c.h-110);
+      g.beginPath();g.moveTo(56,y);g.lineTo(c.w-16,y);g.stroke();
+      g.textAlign="right";g.fillText(pct1(v),50,y+4);});
+    g.textAlign="left";g.font="600 12.5px IBM Plex Mono,monospace";
+    g.save();g.translate(15,c.h/2);g.rotate(-Math.PI/2);g.textAlign="center";
+    g.fillText("probability →",0,0);g.restore();g.textAlign="left";
+    var bars=[["Prior P(spam)",p,"#a78bfa"],["Posterior P(spam|evidence)",post,"#e8b34b"]];
     bars.forEach(function(bd,i){
       var x=70+i*(c.w/2-40),bw=c.w/2-130,bh=bd[1]*(c.h-110);
       g.fillStyle=bd[2];g.fillRect(x,c.h-60-bh,bw,bh);
@@ -3663,10 +3875,12 @@ linreg:function(lab){
     var den=pts.reduce(function(s,p){return s+(p[0]-mx)*(p[0]-mx);},0);
     lab.state.slope=num/den;lab.state.inter=my-lab.state.slope*mx;
     sIn.value=lab.state.slope;iIn.value=lab.state.inter;
-    sIn.dispatchEvent(new Event("input"));lab.draw();
+    sIn.dispatchEvent(new Event("input"));iIn.dispatchEvent(new Event("input"));lab.draw();
   },true);
   lab.draw=function(){
-    var c=lab.ctx();axes(c.g,c.w,c.h,DOM);
+    var c=lab.ctx();axes(c.g,c.w,c.h,DOM,{xlab:"x →",ylab:"y →",legend:[
+      {color:"#4fd8e8",label:"observed"},{color:"#e8b34b",label:"ŷ = β₀ + β₁x",line:true},
+      {color:"#fb7185",label:"residuals",line:true}]});
     var mse=0;
     pts.forEach(function(p){var yh=lab.state.slope*p[0]+lab.state.inter;mse+=(p[1]-yh)*(p[1]-yh);
       var q=pxOf(p[0],clamp(p[1],-3.4,3.4),c.w,c.h,DOM),r=pxOf(p[0],clamp(yh,-3.4,3.4),c.w,c.h,DOM);
@@ -3688,7 +3902,11 @@ logreg:function(lab){
   lab.draw=function(){
     var rng=mulberry32(41),pts=[];
     for(var i=0;i<90;i++){var l=i%2;var x=(l?1.15:-1.15)+gauss(rng)*0.95;pts.push([x,l]);}
-    var c=lab.ctx(),g=c.g;axes(g,c.w,c.h,DOM);
+    var c=lab.ctx(),g=c.g;axes(g,c.w,c.h,DOM,{xlab:"feature x →",ylab:"P(Class B) →",
+      yticks:[[-2.8,"0"],[-1.4,"0.25"],[0,"0.5"],[1.4,"0.75"],[2.8,"1"]],
+      legend:[{color:"#a78bfa",label:"sigmoid σ(wx+b)",line:true},
+              {color:"#e8b34b",label:"threshold (policy)",line:true},
+              {color:"#4fd8e8",label:"Class A"},{color:"#fb7185",label:"Class B"}]});
     g.strokeStyle="#a78bfa";g.lineWidth=3;g.beginPath();
     for(var s=0;s<=90;s++){var x=-3.3+s/90*6.6;var p=sigmoid(lab.state.w*x+lab.state.b);
       var q=pxOf(x,p*5.6-2.8,c.w,c.h,DOM);if(s===0)g.moveTo(q[0],q[1]);else g.lineTo(q[0],q[1]);}
@@ -3706,11 +3924,11 @@ logreg:function(lab){
 },
 svm:function(lab){
   lab.slider("C","Regularisation C",0.1,8,0.1,2.5,function(v){return v.toFixed(1);});
-  lab.slider("gamma","RBF γ (reach)",0.05,1.2,0.01,0.35,function(v){return v.toFixed(2);});
+  lab.slider("gamma","RBF γ (reach)",0.05,1.2,0.01,0.25,function(v){return v.toFixed(2);});
   lab.select("shape","Dataset (synthetic)",[["moons","Two moons"],["circles","Two circles"],["blobs","Two blobs"]],"moons");
   lab.state.noise=0.16;lab.state.seed=42;
   boundaryLab(lab,function(train,s){var d=XY(train);return svmModel(d.X,d.y,s.C,s.gamma);},
-    function(m){return " · support vectors: <b>"+(m.support?m.support.length:0)+"</b> of 168 train crates define the border. Scores uncalibrated.";});
+    function(m,s){return " · C="+s.C.toFixed(1)+", γ="+s.gamma.toFixed(2)+" · support vectors (gold rings): <b>"+(m.support?m.support.length:0)+"</b> of 168 train crates define the border. Scores uncalibrated.";});
   var baseDraw=lab.draw;
   lab.draw=function(){baseDraw();
     if(lab._model&&lab._model.support){var _r=lab.canvas.getBoundingClientRect();var c={g:lab.canvas.getContext('2d'),w:_r.width,h:_r.height};
@@ -3740,7 +3958,7 @@ forest:function(lab){
     c.g.strokeStyle="#0a0f24";c.g.lineWidth=2;c.g.stroke();};
 },
 pca:function(lab){
-  lab.slider("angle","Projection axis angle",0,180,1,38,function(v){return v+"°";});
+  lab.slider("angle","Projection axis angle",0,180,1,8,function(v){return v+"°";});
   lab.slider("corr","Feature correlation",0.1,0.98,0.01,0.88,function(v){return v.toFixed(2);});
   lab.draw=function(){
     var rng=mulberry32(53),pts=[],rho=lab.state.corr;
@@ -3755,21 +3973,29 @@ pca:function(lab){
     var pc1ang=Math.atan2(l1-cxx,cxy);
     var th=lab.state.angle*Math.PI/180,u=[Math.cos(th),Math.sin(th)];
     var captured=(u[0]*u[0]*cxx+2*u[0]*u[1]*cxy+u[1]*u[1]*cyy)/tr;
-    var c=lab.ctx();axes(c.g,c.w,c.h,DOM);
+    var c=lab.ctx();axes(c.g,c.w,c.h,DOM,{legend:[
+      {color:"#7dd3fc",label:"crates"},{color:"#e8b34b",label:"PC1",line:true},
+      {color:"#fb7185",label:"PC2",line:true},{color:"#4ade80",label:"your axis",line:true}]});
     pts.forEach(function(p){var t=(p[0]-mx)*u[0]+(p[1]-my)*u[1];
       var proj=[mx+t*u[0],my+t*u[1]];
       var q=pxOf(clamp(p[0],-3.4,3.4),clamp(p[1],-3.4,3.4),c.w,c.h,DOM);
       var r=pxOf(clamp(proj[0],-3.4,3.4),clamp(proj[1],-3.4,3.4),c.w,c.h,DOM);
       c.g.strokeStyle="rgba(167,139,250,.35)";c.g.beginPath();c.g.moveTo(q[0],q[1]);c.g.lineTo(r[0],r[1]);c.g.stroke();
       c.g.fillStyle="#7dd3fc";c.g.beginPath();c.g.arc(q[0],q[1],3.6,0,Math.PI*2);c.g.fill();});
-    function arrow(ang,len,color,label){
+    function arrow(ang,len,color,label,dy){
       var a=pxOf(mx,my,c.w,c.h,DOM),b=pxOf(mx+Math.cos(ang)*len,my+Math.sin(ang)*len,c.w,c.h,DOM);
       c.g.strokeStyle=color;c.g.lineWidth=3.4;c.g.beginPath();c.g.moveTo(a[0],a[1]);c.g.lineTo(b[0],b[1]);c.g.stroke();
-      c.g.fillStyle=color;c.g.font="700 13px IBM Plex Mono,monospace";c.g.fillText(label,b[0]+6,b[1]);}
-    arrow(pc1ang,2.3,"#e8b34b","PC1");
-    arrow(pc1ang+Math.PI/2,1.1,"#fb7185","PC2");
-    arrow(th,2.0,"#4ade80","your axis");
-    lab.say("λ₁="+l1.toFixed(2)+" · λ₂="+l2.toFixed(2)+" · PC1 explains <b>"+pct1(l1/tr)+"</b> · your axis captures <b>"+pct1(captured)+"</b>"+
+      c.g.fillStyle=color;c.g.font="700 13px IBM Plex Mono,monospace";
+      c.g.fillText(label,b[0]+8,b[1]+(dy||0));}
+    arrow(pc1ang,2.3,"#e8b34b","PC1",-8);
+    arrow(pc1ang+Math.PI/2,1.15,"#fb7185","PC2",4);
+    arrow(th,2.0,"#4ade80","your axis",16);
+    var rSample=cxy/Math.sqrt(cxx*cyy);
+    lab.say("Unstandardised covariance (feature sds ≈ "+Math.sqrt(cxx).toFixed(2)+" vs "+Math.sqrt(cyy).toFixed(2)+
+      ", so λ carry raw units): λ₁="+l1.toFixed(2)+" · λ₂="+l2.toFixed(2)+" · PC1 explains <b>"+pct1(l1/tr)+"</b>"+
+      " · standardised (correlation) eigenvalues: λ₁="+(1+rSample).toFixed(2)+", λ₂="+(1-rSample).toFixed(2)+
+      " · PC1 explains "+pct1((1+rSample)/2)+" after standardising"+
+      " · your axis captures <b>"+pct1(captured)+"</b>"+
       (Math.abs(captured-l1/tr)<0.01?" · you found PC1 — the eigenvector rail.":" · rotate toward PC1 to maximise captured variance."));
   };
 },
@@ -3791,7 +4017,8 @@ manifold:function(lab){
       var xr=x*Math.cos(rot)-z*Math.sin(rot),zr=x*Math.sin(rot)+z*Math.cos(rot);
       return {x:xr,y:y-0.12*zr,z:zr,label:p.label};
     }).sort(function(a,b){return a.z-b.z;});
-    axes(c.g,c.w,c.h,DOM);
+    axes(c.g,c.w,c.h,DOM,{xlab:"projection →",ylab:"sheet height →",legend:[
+      {color:"#4fd8e8",label:"band A"},{color:"#fb7185",label:"band B"}]});
     proj.forEach(function(p){var q=pxOf(clamp(p.x,-3.4,3.4),clamp(p.y,-3.4,3.4),c.w,c.h,DOM);
       c.g.fillStyle=p.label?"rgba(251,113,133,.85)":"rgba(79,216,232,.85)";
       c.g.beginPath();c.g.arc(q[0],q[1],3.8,0,Math.PI*2);c.g.fill();});
@@ -3831,7 +4058,8 @@ kmeans:function(lab){
   var colors=["#4fd8e8","#fb7185","#4ade80","#e8b34b","#a78bfa","#7dd3fc"];
   lab.draw=function(){
     if(!pts||centroids.length!==lab.state.k)reset();
-    var c=lab.ctx();axes(c.g,c.w,c.h,DOM);
+    var c=lab.ctx();axes(c.g,c.w,c.h,DOM,{legend:[
+      {color:"#4fd8e8",label:"crates by cluster"},{color:"#e8b34b",label:"✕ centroid"}]});
     pts.forEach(function(p,i){var q=pxOf(p.x,p.y,c.w,c.h,DOM);
       c.g.fillStyle=colors[assign[i]%6];c.g.beginPath();c.g.arc(q[0],q[1],4,0,Math.PI*2);c.g.fill();});
     centroids.forEach(function(cc,i){var q=pxOf(cc.x,cc.y,c.w,c.h,DOM);
@@ -3889,6 +4117,14 @@ hog:function(lab){
       g.fillStyle=themeInk();g.font="11px IBM Plex Mono,monospace";
       g.fillText((i*20)+"°",hx+i*(hw/9),oy+size-16);
     });
+    g.fillStyle=themeInk();g.font="600 12px IBM Plex Mono,monospace";g.textAlign="center";
+    g.fillText("image x (pixels) →",ox+size/2,oy+size+18);
+    g.save();g.translate(12,oy+size/2);g.rotate(-Math.PI/2);
+    g.fillText("image y (pixels) →",0,0);g.restore();
+    g.fillText("gradient orientation →",hx+hw/2,oy+size+18);
+    g.save();g.translate(hx-8,oy+size/2);g.rotate(-Math.PI/2);
+    g.fillText("gradient magnitude →",0,0);g.restore();
+    g.textAlign="left";
     var energy=hist.reduce(function(s,v3){return s+v3;},0);
     var centred=Math.abs(wx+win/2-24)<5&&Math.abs(wy+win/2-24)<6;
     lab.say("Window at ("+wx+","+wy+") · gradient energy <b>"+energy.toFixed(1)+"</b>"+
@@ -4007,14 +4243,15 @@ var RUBRIC2=[
  [10,"Evaluation","Validation Studio: ROC/PR, learning curves, gap flags.","#/arena"],
  [5,"What-if & comparison","Leaderboard, pin-baseline, 20-seed sweep, Iris 5-fold CV.","#/arena"],
  [5,"Real-world application","FMCG Warehouse project with cost-based thresholds.","#/project"],
- [5,"Design & UX","Six doors, Ctrl-K search, day/night shift, mobile tab bar.","#/atlas"],
+ [5,"Design & UX","Home plus six doors (Atlas, Instruments, Arena, Data, Project, Evidence), Ctrl-K search, day/night shift, mobile tab bar.","#/atlas"],
  [5,"Originality","Robot Commonwealth: agents, AGVs, eigenvector rails.","#/"],
  [5,"Documentation & viva","Evidence door, flashcards, printable rubric sheet.","#/evidence"]
 ];
 RUBRIC2.forEach(function(r,i){
   RUBRIC[i].marks=r[0];RUBRIC[i].name=r[1];RUBRIC[i].ev=r[2];RUBRIC[i].href=r[3];
   var b=document.getElementById("rubric-"+i);
-  if(b)b.innerHTML='<span class="marks">'+r[0]+'<small> marks</small></span><h3>'+esc(r[1])+'</h3><p>'+esc(r[2])+'</p>';
+  if(b){b.innerHTML='<span class="marks">'+r[0]+'<small> marks</small></span><h3>'+esc(r[1])+'</h3><p>'+esc(r[2])+'</p>';
+    b.setAttribute("aria-label",r[1]+", "+r[0]+" marks");}
 });
 showTour=function(i){
   tourIdx=i;
@@ -4025,6 +4262,11 @@ showTour=function(i){
     ' <a href="'+RUBRIC[i].href+'" style="color:var(--gold);font-weight:800">Open the evidence →</a>';
   document.getElementById("tourNext").disabled=i>=RUBRIC.length-1;
   document.getElementById("tourNext").textContent=i>=RUBRIC.length-1?"Tour complete ✓":"Next criterion →";
+  var back=document.getElementById("tourBack");if(back)back.disabled=i<=0;
+  var prog=document.getElementById("tourProgress");
+  if(prog){prog.setAttribute("aria-valuenow",String(i+1));
+    prog.firstElementChild.style.width=((i+1)/RUBRIC.length*100)+"%";}
+  document.getElementById("tourStart").textContent="↻ Restart tour";
 };
 /* ================= atlas ================= */
 document.getElementById("eigenFace2").innerHTML=robotFace("#e8b34b","λ");
@@ -4033,7 +4275,7 @@ function topicCard(t){
   var r=robotById(t.robot);
   return '<a class="topic-card" style="--dc:'+d.color+'" href="#/topic/'+t.id+'">'+
     '<span class="tnum">TOPIC '+t.n+' · '+esc(r.name)+'</span><h4>'+esc(t.title)+'</h4><p>'+esc(t.blurb)+'</p>'+
-    '<span class="tmeta"><span>'+t.diff+'</span><span>~'+t.mins+' min</span>'+
+    '<span class="tmeta"><span>'+esc(d.name.replace(" District",""))+'</span><span>'+t.diff+'</span><span>~'+t.mins+' min</span>'+
     (store.topics[t.id]?'<span class="done-tag">✓ complete</span>':'<span>lab live ●</span>')+'</span></a>';
 }
 function renderAtlas(filter){
@@ -4042,29 +4284,24 @@ function renderAtlas(filter){
   DISTRICTS5.forEach(function(d){
     var topics=TOPICS.filter(function(t){return t.district===d.id&&
       (!q||(t.title+" "+t.blurb+" "+robotById(t.robot).name).toLowerCase().indexOf(q)!==-1);});
+    var extraCards="";
     if(d.id==="applications"&&!q){
-      html+='<div class="district"><div class="district-head" style="--dc:'+d.color+'"><span class="dtag">'+d.tag+
-        '</span><h3>'+d.name+'</h3><p>'+d.desc+'</p><span class="ring">Project door</span></div>'+
-        '<div class="topic-grid">'+
-        '<a class="topic-card" style="--dc:'+d.color+'" href="#/project"><span class="tnum">SEMESTER PROJECT</span><h4>FMCG Stockout Risk</h4><p>7-day stockout prediction, chronological split + embargo, warehouse AGVs restocking by risk.</p><span class="tmeta"><span>Live model</span><span>Cost thresholds</span></span></a>'+
-        '<a class="topic-card" style="--dc:'+d.color+'" href="#/project"><span class="tnum">APPLICATIONS</span><h4>Industrial Inventory &amp; Risk</h4><p>Where these methods go to work in mills and warehouses — and where they must not be trusted blindly.</p><span class="tmeta"><span>Honest limits</span></span></a>'+
-        '<a class="topic-card" style="--dc:'+d.color+'" href="#/arena"><span class="tnum">CAPSTONE</span><h4>The Arena Verdict</h4><p>All six classifiers, one sealed test lane, VALID presiding.</p><span class="tmeta"><span>Leaderboard</span><span>20-seed sweep</span></span></a>'+
-        '</div></div>';
-      return;
+      extraCards='<a class="topic-card" style="--dc:'+d.color+'" href="#/project"><span class="tnum">SEMESTER PROJECT · PROJECT DOOR</span><h4>FMCG Stockout Risk</h4><p>7-day stockout prediction, chronological split + embargo, warehouse AGVs restocking by risk. (Project door — not counted in the 20 topics.)</p><span class="tmeta"><span>Live model</span><span>Cost thresholds</span></span></a>';
     }
     if(!topics.length)return;
     shown+=topics.length;
     var all=TOPICS.filter(function(t){return t.district===d.id;});
     var done=all.filter(function(t){return store.topics[t.id];}).length;
+    var range=all.length===1?("Topic "+all[0].n):("Topics "+all[0].n+"–"+all[all.length-1].n);
     html+='<div class="district"><div class="district-head" style="--dc:'+d.color+'"><span class="dtag">'+d.tag+
-      '</span><h3>'+d.name+'</h3><p>'+d.desc+'</p><span class="ring">'+done+' / '+all.length+' complete</span></div>'+
-      '<div class="topic-grid">'+topics.map(topicCard).join("")+'</div></div>';
+      '</span><h3>'+d.name+'</h3><p>'+d.desc+'</p><span class="ring">'+range+' · '+all.length+' workshop'+(all.length===1?"":"s")+' · '+done+' / '+all.length+' complete</span></div>'+
+      '<div class="topic-grid">'+topics.map(topicCard).join("")+extraCards+'</div></div>';
   });
   document.getElementById("districtList").innerHTML=html||
     '<div class="no-results">No topic matches “'+esc(q)+'”. Try “trees”, “probability” or “faces”.</div>';
   document.getElementById("atlasLine").textContent=q?
     "Found "+shown+" topic"+(shown===1?"":"s")+" for ‘"+filter.trim()+"’.":
-    "Search a topic, open a district, or continue where you left off. Press Ctrl/⌘-K anywhere for the command palette.";
+    "Filter topics here, or press Ctrl/⌘-K anywhere to search everything (topics, robots, rubric, doors).";
   progressText();
 }
 document.getElementById("atlasSearch").addEventListener("input",function(e){renderAtlas(e.target.value);});
@@ -4104,13 +4341,12 @@ function renderTopic(id){
        '<canvas class="lab-canvas" role="img" aria-label="Interactive lab for '+esc(t.title)+'"></canvas>'+
        '<div class="lab-controls"></div><div class="lab-btns"></div>'+
        '<div class="lab-readout" role="status"></div>'+
-       '<p style="color:var(--faint);font-size:.88rem;margin:12px 2px 0">Seeded synthetic data unless stated; computed live in your browser.</p></div>'+
-     '<article class="step"><span class="tag">4 · Work It</span><h3>Worked example</h3><p>'+esc(t.worked)+'</p></article>'+
-     '<article class="step"><span class="tag">6 · Judge It</span><h3>VALID inspects</h3><p>'+esc(t.judge)+'</p></article>'+
-   '</div><div class="ritual-col">'+
+       '<p style="color:var(--faint);font-size:.88rem;margin:12px 2px 0">Seeded synthetic data unless stated; computed live in your browser. Every chart is labelled: axes, ticks and legend.</p></div>'+
      '<article class="step"><span class="tag">3 · Derive It</span><h3>'+esc(r.name)+'\'s notebook</h3><p>'+esc(t.derive)+'</p>'+
        '<div class="formula">'+esc(t.formula)+'</div></article>'+
+     '<article class="step"><span class="tag">4 · Work It</span><h3>Worked example</h3><p>'+esc(t.worked)+'</p></article>'+
      '<article class="step"><span class="tag">5 · Break It</span><h3>Sabotage the settings</h3><p>'+esc(t.brk)+'</p></article>'+
+     '<article class="step"><span class="tag">6 · Judge It</span><h3>VALID inspects</h3><p>'+esc(t.judge)+'</p></article>'+
      '<article class="step" id="code"><span class="tag">7 · Code It</span><h3>Python / scikit-learn companion</h3><pre>'+esc(t.code)+'</pre></article>'+
      '<article class="step"><span class="tag">8 · Defend It — viva check</span><h3>Examiner questions</h3><div id="topicQuiz"></div></article>'+
      '<article class="step"><span class="tag">Workshop complete</span><h3>Sign the logbook</h3>'+
@@ -4149,6 +4385,7 @@ function renderTopic(id){
   });
   var lab=new Lab(document.getElementById("topicLab"));
   LABS[t.lab](lab);
+  window.__redrawTopic=function(){lab.draw&&lab.draw();};
   requestAnimationFrame(function(){lab.draw&&lab.draw();});
   document.title="Eigenarium — Topic "+t.n+": "+t.title;
 }
@@ -4169,7 +4406,10 @@ function initInstruments(){
   elab.slider("d","d (A₂₂)",-2,2,0.05,0.9,function(v){return v.toFixed(2);});
   elab.draw=function(){
     var a=elab.state.a,b=elab.state.b,c2=elab.state.c,d=elab.state.d;
-    var cv=elab.ctx(),g=cv.g;axes(g,cv.w,cv.h,DOM);
+    var cv=elab.ctx(),g=cv.g;axes(g,cv.w,cv.h,DOM,{legend:[
+      {color:"#a78bfa",label:"transformed grid",line:true},
+      {color:"#e8b34b",label:"λ₁: dashed v → solid A·v",line:true},
+      {color:"#fb7185",label:"λ₂: dashed v → solid A·v",line:true}]});
     g.strokeStyle="rgba(167,139,250,.5)";g.lineWidth=1.4;
     for(var i=-3;i<=3;i++){
       [[i,-3,i,3],[-3,i,3,i]].forEach(function(seg){
@@ -4180,24 +4420,41 @@ function initInstruments(){
         g.stroke();});
     }
     var tr=a+d,det=a*d-b*c2,disc=tr*tr/4-det;
-    function arrow(vx,vy,color,label){
+    function arrow(vx,vy,color,label,lam){
       var n=Math.hypot(vx,vy)||1;vx/=n;vy/=n;
-      var p=pxOf(0,0,cv.w,cv.h,DOM),q=pxOf(vx*2.4,vy*2.4,cv.w,cv.h,DOM);
-      var q2=pxOf(clamp((a*vx+b*vy)*2.4,-3.4,3.4),clamp((c2*vx+d*vy)*2.4,-3.4,3.4),cv.w,cv.h,DOM);
-      g.strokeStyle=color;g.lineWidth=2;g.setLineDash([5,5]);
+      var L=1.45; /* unit eigenvector drawn at length L; A·v at length L·λ, same ray when λ>0 */
+      var p=pxOf(0,0,cv.w,cv.h,DOM);
+      var q=pxOf(vx*L,vy*L,cv.w,cv.h,DOM);
+      var q2=pxOf(clamp(vx*L*lam,-3.35,3.35),clamp(vy*L*lam,-3.35,3.35),cv.w,cv.h,DOM);
+      /* faint full eigen-line through the origin (both directions) */
+      var e1=pxOf(clamp(-vx*3.3,-3.35,3.35),clamp(-vy*3.3,-3.35,3.35),cv.w,cv.h,DOM);
+      var e2=pxOf(clamp(vx*3.3,-3.35,3.35),clamp(vy*3.3,-3.35,3.35),cv.w,cv.h,DOM);
+      g.strokeStyle=color;g.globalAlpha=0.28;g.lineWidth=1.4;
+      g.beginPath();g.moveTo(e1[0],e1[1]);g.lineTo(e2[0],e2[1]);g.stroke();g.globalAlpha=1;
+      /* dashed: eigenvector v */
+      g.lineWidth=2.2;g.setLineDash([6,5]);
       g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();g.setLineDash([]);
-      g.lineWidth=3.6;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q2[0],q2[1]);g.stroke();
-      g.fillStyle=color;g.font="700 13px IBM Plex Mono,monospace";g.fillText(label,q2[0]+7,q2[1]);
+      /* solid: A·v = λv — shorter than dashed when 0<λ<1, longer when λ>1, flipped only when λ<0 */
+      g.lineWidth=3.8;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q2[0],q2[1]);g.stroke();
+      var ang=Math.atan2(q2[1]-p[1],q2[0]-p[0]);
+      g.fillStyle=color;g.beginPath();
+      g.moveTo(q2[0],q2[1]);
+      g.lineTo(q2[0]-13*Math.cos(ang-0.42),q2[1]-13*Math.sin(ang-0.42));
+      g.lineTo(q2[0]-13*Math.cos(ang+0.42),q2[1]-13*Math.sin(ang+0.42));
+      g.closePath();g.fill();
+      g.font="700 13.5px IBM Plex Mono,monospace";
+      var lx=Math.max(56,Math.min(cv.w-92,q2[0]+10)),ly=Math.max(48,Math.min(cv.h-46,q2[1]-8));
+      g.fillText(label,lx,ly);
     }
     if(disc>=0){
       var l1=tr/2+Math.sqrt(disc),l2=tr/2-Math.sqrt(disc);
       function evec(l){return Math.abs(b)>0.01?[b,l-a]:Math.abs(c2)>0.01?[l-d,c2]:(Math.abs(l-a)<Math.abs(l-d)?[1,0]:[0,1]);}
       var v1=evec(l1),v2=evec(l2);
-      arrow(v1[0],v1[1],"#e8b34b","λ₁="+l1.toFixed(2));
-      arrow(v2[0],v2[1],"#fb7185","λ₂="+l2.toFixed(2));
-      elab.say("A = [["+a.toFixed(2)+", "+b.toFixed(2)+"], ["+c2.toFixed(2)+", "+d.toFixed(2)+"]] · eigenvalues <b>λ₁="+l1.toFixed(3)+", λ₂="+l2.toFixed(3)+"</b> · dashed = eigenvector, solid = A·v (same line, stretched).");
+      arrow(v1[0],v1[1],"#e8b34b","λ₁="+l1.toFixed(2),l1);
+      arrow(v2[0],v2[1],"#fb7185","λ₂="+l2.toFixed(2),l2);
+      elab.say("A = [["+a.toFixed(2)+", "+b.toFixed(2)+"], ["+c2.toFixed(2)+", "+d.toFixed(2)+"]] · eigenvalues <b>λ₁="+l1.toFixed(3)+", λ₂="+l2.toFixed(3)+"</b> · dashed = eigenvector v, solid = A·v = λv on the same ray (shorter when 0&lt;λ&lt;1, longer when λ&gt;1, flipped only when λ&lt;0).");
     }else{
-      elab.say("Eigenvalues are <b>complex</b> ("+(tr/2).toFixed(2)+" ± "+Math.sqrt(-disc).toFixed(2)+"i): A rotates every direction — no real eigenvector survives. The grid spirals.");
+      elab.say("Eigenvalues are <b>complex</b> ("+(tr/2).toFixed(2)+" ± "+Math.sqrt(-disc).toFixed(2)+"i): A rotates <b>and scales</b> every direction — a spiral, not a pure rotation — so no real eigenvector survives.");
     }
   };
   elab.draw();
@@ -4227,19 +4484,37 @@ function initInstruments(){
     var bins=new Array(28).fill(0);
     vals.forEach(function(v){var bi=Math.floor((v+3.4)/6.8*28);if(bi>=0&&bi<28)bins[bi]++;});
     var c=dlab.ctx(),g=c.g,mx=Math.max.apply(null,bins);
+    var padL=54,padR=16,padT=36,padB=42,pw=c.w-padL-padR,ph=c.h-padT-padB;
+    g.strokeStyle=themeGrid();g.fillStyle=themeInk();g.font="11px IBM Plex Mono,monospace";
+    [0,0.25,0.5,0.75,1].forEach(function(f){
+      var y=padT+ph-f*ph;
+      g.beginPath();g.moveTo(padL,y);g.lineTo(padL+pw,y);g.stroke();
+      g.textAlign="right";g.fillText(String(Math.round(mx*f)),padL-7,y+4);});
+    g.textAlign="center";
+    [-3,-2,-1,0,1,2,3].forEach(function(v){
+      var x=padL+(v+3.4)/6.8*pw;
+      g.fillText(String(v),x,padT+ph+17);});
+    g.strokeRect(padL,padT,pw,ph);
+    g.font="600 12.5px IBM Plex Mono,monospace";
+    g.fillText("value x →",padL+pw/2,c.h-7);
+    g.save();g.translate(14,padT+ph/2);g.rotate(-Math.PI/2);
+    g.fillText("count per bin →",0,0);g.restore();
+    chartLegend(g,padL,20,[{color:"#4fd8e8",label:"sample histogram"},
+      {color:"#e8b34b",label:"normal density N(μ,σ²), scaled to peak",line:true}]);
     bins.forEach(function(v,i){
-      var bw=c.w/28,bh=v/mx*(c.h-56);
-      g.fillStyle="rgba(79,216,232,.75)";g.fillRect(i*bw+1,c.h-34-bh,bw-2,bh);});
+      var bw=pw/28,bh=v/mx*ph;
+      g.fillStyle="rgba(79,216,232,.75)";g.fillRect(padL+i*bw+1,padT+ph-bh,bw-2,bh);});
     g.strokeStyle="#e8b34b";g.lineWidth=3;g.beginPath();
     for(var s=0;s<=90;s++){var x=-3.4+s/90*6.8;
       var pdf=Math.exp(-Math.pow(x-dlab.state.mu,2)/(2*dlab.state.sigma*dlab.state.sigma))/(dlab.state.sigma*Math.sqrt(2*Math.PI));
       var peak=1/(dlab.state.sigma*Math.sqrt(2*Math.PI));
-      var px=s/90*c.w,py=c.h-34-(pdf/peak)*(c.h-56);
+      var px=padL+s/90*pw,py=padT+ph-(pdf/peak)*ph;
       if(s===0)g.moveTo(px,py);else g.lineTo(px,py);}
-    g.stroke();
+    g.stroke();g.textAlign="left";
     dlab.say("Sample mean <b>"+mean(vals).toFixed(3)+"</b> (μ="+dlab.state.mu.toFixed(2)+") · sample sd <b>"+sd(vals).toFixed(3)+"</b> (σ="+dlab.state.sigma.toFixed(2)+") · n="+dlab.state.n+" — larger n, closer settlement (law of large numbers).");
   };
   dlab.draw();
+  window.__redrawInstruments=function(){elab.draw();glab.draw();dlab.draw();};
 }
 /* ================= search palette ================= */
 var searchItems=[];
@@ -4248,10 +4523,10 @@ function buildSearch(){
   [["Atlas — 20 topics","#/atlas","Door"],["Instruments — labs","#/instruments","Door"],
    ["Arena — six classifiers","#/arena","Door"],["Data — profiler & repository","#/data","Door"],
    ["Project — FMCG warehouse","#/project","Door"],["Evidence — rubric & viva","#/evidence","Door"],
-   ["Home — 3D Commonwealth","#/","Door"]].forEach(function(d){
+   ["Home — 3D Commonwealth","#/","Home"]].forEach(function(d){
     searchItems.push({title:d[0],href:d[1],kind:d[2],sub:""});});
   TOPICS.forEach(function(t){searchItems.push({title:"Topic "+t.n+": "+t.title,href:"#/topic/"+t.id,
-    kind:"Workshop",sub:robotById(t.robot).name+" · "+t.blurb+" · "+t.id.replace(/-/g," ")});});
+    kind:"Workshop",sub:robotById(t.robot).name+" · "+t.blurb,keys:t.id.replace(/-/g," ")});});
   ROBOTS.forEach(function(r){searchItems.push({title:r.name+" — "+r.job,
     href:ROBOT_TOPICS[r.id]?"#/topic/"+ROBOT_TOPICS[r.id]:"#/",kind:"Robot",sub:r.teaches});});
   RUBRIC.forEach(function(r,i){searchItems.push({title:"Rubric "+(i+1)+": "+r.name+" ("+r.marks+")",
@@ -4262,8 +4537,9 @@ function openSearch(){
   if(!searchDlg){
     searchDlg=document.createElement("dialog");
     searchDlg.className="search-dialog";searchDlg.setAttribute("aria-label","Search Eigenarium");
-    searchDlg.innerHTML='<div class="dlg-in"><label for="paletteIn" style="font-family:var(--serif);font-size:1.4rem;font-weight:700">Ask EIGEN</label>'+
-      '<p style="color:var(--muted);margin:6px 0 14px">Topics, robots, rubric criteria, doors. ↑↓ to move, Enter to open, Esc to close.</p>'+
+    searchDlg.innerHTML='<div class="dlg-in"><div class="dlg-head"><label for="paletteIn" style="font-family:var(--serif);font-size:1.4rem;font-weight:700">Ask EIGEN — search everything</label>'+
+      '<button class="search-close" id="paletteClose" aria-label="Close search">✕</button></div>'+
+      '<p style="color:var(--muted);margin:6px 0 14px">All 20 topics, 13 robots, 12 rubric criteria, Home plus six doors. ↑↓ to move, Enter to open, Esc to close.</p>'+
       '<input id="paletteIn" type="search" placeholder="Try ‘pca’, ‘trees’, ‘leakage’, ‘rubric’…" autocomplete="off">'+
       '<div class="search-results" id="paletteResults" role="listbox"></div></div>';
     document.body.appendChild(searchDlg);
@@ -4275,6 +4551,10 @@ function openSearch(){
       else if(e.key==="Enter"&&searchShown[searchSel]){e.preventDefault();searchDlg.close();location.hash=searchShown[searchSel].href;}
     });
     searchDlg.addEventListener("click",function(e){if(e.target===searchDlg)searchDlg.close();});
+    searchDlg.querySelector("#paletteClose").addEventListener("click",function(){searchDlg.close();});
+    searchDlg.addEventListener("keydown",function(e){
+      if(e.key==="Escape"){e.preventDefault();e.stopPropagation();searchDlg.close();}
+    });
   }
   buildSearch();renderSearch("");
   if(typeof searchDlg.showModal==="function"){if(!searchDlg.open)searchDlg.showModal();}
@@ -4284,7 +4564,7 @@ function openSearch(){
 function renderSearch(q){
   q=(q||"").trim().toLowerCase();
   searchShown=searchItems.filter(function(it){
-    return !q||(it.title+" "+it.sub+" "+it.kind).toLowerCase().indexOf(q)!==-1;}).slice(0,14);
+    return !q||(it.title+" "+it.sub+" "+it.kind+" "+(it.keys||"")).toLowerCase().indexOf(q)!==-1;}).slice(0,14);
   searchSel=0;paintSearch();
 }
 function paintSearch(){
@@ -4325,9 +4605,9 @@ function initArena(){
     lab.say("New delivery reseeded (seed "+lab.state.seed+"). All six retrained; test lane resealed.");
   });
   document.getElementById("arenaPin").addEventListener("click",function(){
-    arena.baseline=arena.models.map(function(m){return evalModel(m,arena.test,lab.state.thr).acc;});
+    arena.baseline=arena.models.map(function(m){return evalModel(m,arena.test,lab.state.thr).f1;});
     drawArenaTable();
-    lab.say("📌 Baseline pinned at threshold "+lab.state.thr.toFixed(2)+". Change anything — Δ vs baseline appears in the leaderboard.");
+    lab.say("📌 Baseline pinned (test F1) at threshold "+lab.state.thr.toFixed(2)+". Change anything — Δ F1 vs baseline appears in the leaderboard.");
   });
   document.getElementById("arenaSweep").addEventListener("click",sweepArena);
   var spinBtn=document.getElementById("arenaSpinBtn");
@@ -4364,12 +4644,17 @@ function drawArena(){
   var lab=arena.lab,model=selectedModel();
   document.getElementById("arenaBoundaryTitle").textContent="Decision boundary — "+model.name;
   var c=fitLab(document.getElementById("arenaCanvas"));
-  drawBoundary(c.g,c.w,c.h,function(x){return model.score(x);},DOM,44);
-  axes(c.g,c.w,c.h,DOM);drawPts(c.g,c.w,c.h,arena.train,DOM,false);drawPts(c.g,c.w,c.h,arena.test,DOM,true);
+  drawBoundary(c.g,c.w,c.h,function(x){return model.score(x);},DOM,64);
+  axes(c.g,c.w,c.h,DOM,{legend:[
+    {color:"#4fd8e8",label:"Class A train"},{color:"#fb7185",label:"Class B train"},
+    {color:"#4fd8e8",label:"sealed test (ring)",ring:true}]});
+  drawPts(c.g,c.w,c.h,arena.train,DOM,false);drawPts(c.g,c.w,c.h,arena.test,DOM,true);
   var te=evalModel(model,arena.test,lab.state.thr),tr=evalModel(model,arena.train,lab.state.thr);
+  var gap=tr.acc-te.acc;
   lab.say("<b>"+esc(model.name)+"</b> · test <b>"+pct1(te.acc)+"</b> · AUC "+te.auc.toFixed(3)+
     " · precision "+pct1(te.prec)+" · recall "+pct1(te.rec)+" · F1 "+te.f1.toFixed(3)+
-    " · train–test gap "+pct1(Math.abs(tr.acc-te.acc))+" (seed "+lab.state.seed+", synthetic "+lab.state.shape+")");
+    " · signed gap "+(gap>=0?"+":"−")+pct1(Math.abs(gap))+" (train − test)"+
+    " (seed "+lab.state.seed+", synthetic "+lab.state.shape+"; boundary fades outside the data cloud — extrapolation, not evidence)");
   document.getElementById("arenaConfusion").innerHTML=
     '<div class="confusion"><div class="clab"></div><div class="clab">Pred A</div><div class="clab">Pred B</div>'+
     '<div class="clab">True A</div><div><b>'+te.tn+'</b>TN</div><div><b>'+te.fp+'</b>FP</div>'+
@@ -4382,39 +4667,58 @@ function drawArenaTable(){
     var te=evalModel(m,arena.test,thr),tr=evalModel(m,arena.train,thr);
     return {name:m.name,te:te,tr:tr,i:i};
   });
-  var best=Math.max.apply(null,rows.map(function(r){return r.te.acc;}));
-  var html='<table class="data"><thead><tr><th>Model</th><th>Train</th><th>Test</th><th>AUC</th><th>Prec.</th><th>Recall</th><th>F1</th>'+
-    (arena.baseline?'<th>Δ vs pin</th>':'')+'</tr></thead><tbody>';
-  rows.slice().sort(function(a,b){return b.te.acc-a.te.acc;}).forEach(function(r){
-    html+='<tr class="'+(r.te.acc===best?"best":"")+'"><td>'+esc(r.name)+(r.te.acc===best?" 🏆":"")+'</td><td>'+pct1(r.tr.acc)+
-      '</td><td>'+pct1(r.te.acc)+'</td><td>'+r.te.auc.toFixed(3)+'</td><td>'+pct1(r.te.prec)+'</td><td>'+pct1(r.te.rec)+
+  var best=Math.max.apply(null,rows.map(function(r){return r.te.f1;}));
+  var html='<div class="table-scroll"><table class="data"><thead><tr><th>Model</th><th>Train acc</th><th>Test acc</th><th>Signed gap (train − test)</th><th>AUC</th><th>Prec.</th><th>Recall</th><th>Test F1</th>'+
+    (arena.baseline?'<th>Δ F1 vs pin</th>':'')+'</tr></thead><tbody>';
+  rows.slice().sort(function(a,b){return b.te.f1-a.te.f1;}).forEach(function(r){
+    var gap=r.tr.acc-r.te.acc;
+    html+='<tr class="'+(r.te.f1===best?"best":"")+'"><td>'+esc(r.name)+(r.te.f1===best?" 🏆":"")+'</td><td>'+pct1(r.tr.acc)+
+      '</td><td>'+pct1(r.te.acc)+'</td><td>'+(gap>=0?"+":"−")+pct1(Math.abs(gap))+'</td><td>'+r.te.auc.toFixed(3)+'</td><td>'+pct1(r.te.prec)+'</td><td>'+pct1(r.te.rec)+
       '</td><td>'+r.te.f1.toFixed(3)+'</td>'+
-      (arena.baseline?'<td>'+((r.te.acc-arena.baseline[r.i])>=0?"+":"")+((r.te.acc-arena.baseline[r.i])*100).toFixed(1)+' pts</td>':'')+'</tr>';
+      (arena.baseline?'<td>'+((r.te.f1-arena.baseline[r.i])>=0?"+":"−")+Math.abs((r.te.f1-arena.baseline[r.i])*100).toFixed(1)+' pts</td>':'')+'</tr>';
   });
-  html+='</tbody></table><p style="font-size:.9rem;color:var(--muted)">Threshold '+thr.toFixed(2)+
-    ' · '+arena.test.length+' sealed test crates · SVM scores uncalibrated (sigmoid of decision value).</p>';
+  html+='</tbody></table></div><p style="font-size:.9rem;color:var(--muted)">🏆 Trophy criterion: <b>best test F1</b> at threshold '+thr.toFixed(2)+
+    ' — F1, not accuracy, because VALID preaches precision/recall trade-offs and F1 prices both error kinds. '+
+    arena.test.length+' sealed test crates · gap is signed (train − test) everywhere · SVM scores uncalibrated (sigmoid of decision value).</p>';
   document.getElementById("arenaTable").innerHTML=html;
 }
 function sweepArena(){
   var lab=arena.lab,out=document.getElementById("arenaSweepOut");
-  out.innerHTML='<p role="status">Running 20 seeds × 6 models…</p>';
-  setTimeout(function(){
-    var accs=[[],[],[],[],[],[]];
-    for(var s=0;s<20;s++){
+  var btn=document.getElementById("arenaSweep");
+  if(btn.disabled)return;
+  btn.disabled=true;btn.textContent="⏳ Sweep running…";
+  out.innerHTML='<p role="status" id="sweepStatus">Running 20-seed stability sweep — seed 0 / 20…</p>'+
+    '<div class="tour-progress"><i id="sweepBar" style="width:0%"></i></div>';
+  out.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+  var accs=[[],[],[],[],[],[]],s=0;
+  (function chunk(){
+    var t0=Date.now();
+    while(s<20&&Date.now()-t0<120){
       var pts=genShape(lab.state.shape,190,lab.state.noise,1000+s*37);
       var sp=splitPts(pts,0.7,7);
       var models=trainSix(sp.train,1000+s,true);
       models.forEach(function(m,i){accs[i].push(evalModel(m,sp.test).acc);});
+      s++;
     }
+    var st=document.getElementById("sweepStatus"),bar=document.getElementById("sweepBar");
+    if(st)st.textContent="Running 20-seed stability sweep — seed "+s+" / 20…";
+    if(bar)bar.style.width=(s/20*100)+"%";
+    if(s<20){setTimeout(chunk,10);return;}
+    btn.disabled=false;btn.textContent="20-seed stability sweep";
     var names=arena.models.map(function(m){return m.name;});
     var html='<h4 style="font-family:var(--serif);font-size:1.25rem">20-seed stability sweep — '+esc(lab.state.shape)+
-      ', noise '+lab.state.noise.toFixed(2)+'</h4><table class="data"><thead><tr><th>Model</th><th>Mean test acc</th><th>± sd</th><th>Worst seed</th></tr></thead><tbody>';
+      ', noise '+lab.state.noise.toFixed(2)+'</h4><div class="table-scroll"><table class="data"><thead><tr><th>Model</th><th>Mean test acc</th><th>± sd</th><th>Worst seed</th></tr></thead><tbody>';
     accs.map(function(a,i){return {name:names[i],m:mean(a),s:sd(a),w:Math.min.apply(null,a)};})
       .sort(function(x,y){return y.m-x.m;})
       .forEach(function(r){html+='<tr><td>'+esc(r.name)+'</td><td>'+pct1(r.m)+'</td><td>'+pct1(r.s)+'</td><td>'+pct1(r.w)+'</td></tr>';});
-    html+='</tbody></table><p style="font-size:.9rem;color:var(--muted)">A model that wins one seed but swings ±8 pts is a gambler, not a champion — VALID reads the spread.</p>';
+    html+='</tbody></table></div><p style="font-size:.9rem;color:var(--muted)">A model that wins one seed but swings ±8 pts is a gambler, not a champion — VALID reads the spread. Sweep settings identical to the leaderboard except a 15-tree forest, for speed.</p>';
     out.innerHTML=html;
-  },30);
+    out.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+    out.style.outline="3px solid var(--gold)";out.style.outlineOffset="6px";
+    out.style.borderRadius="14px";
+    setTimeout(function(){out.style.outline="";},2600);
+    lab.say("✓ 20-seed sweep complete — results are in the leaderboard panel below (scrolled into view).");
+  })();
 }
 function drawValidation(){
   var model=selectedModel(),lab=arena.lab;
@@ -4443,7 +4747,7 @@ function drawValidation(){
     var d=XY(sub),mm;
     var kind=+lab.state.model;
     mm=kind===0?knnModel(d.X,d.y,5):kind===1?logregModel(d.X,d.y,{}):kind===2?nbModel(d.X,d.y):
-       kind===3?treeModel(d.X,d.y,5,3):kind===4?forestModel(d.X,d.y,13,6,5):svmModel(d.X,d.y,2.5,0.35);
+       kind===3?treeModel(d.X,d.y,5,3):kind===4?forestModel(d.X,d.y,13,6,5):svmModel(d.X,d.y,2.5,0.25);
     trPts.push([sub.length,evalModel(mm,sub).acc]);
     tePts.push([sub.length,evalModel(mm,arena.test).acc]);
   });
@@ -4452,7 +4756,7 @@ function drawValidation(){
     {label:"Train",color:"#4fd8e8",dots:true,pts:trPts},
     {label:"Test",color:"#fb7185",dots:true,pts:tePts}],"training crates","accuracy");
   var lastGap=trPts[trPts.length-1][1]-tePts[tePts.length-1][1];
-  document.getElementById("learnReadout").innerHTML="Final gap <b>"+pct1(Math.abs(lastGap))+"</b> — "+
+  document.getElementById("learnReadout").innerHTML="Final signed gap <b>"+(lastGap>=0?"+":"−")+pct1(Math.abs(lastGap))+" (train − test)</b> — "+
     (lastGap>0.1?"curves apart: more data or regularisation would help (variance).":
      tePts[tePts.length-1][1]<0.8?"curves together but low: bias — a more flexible model may help.":
      "curves converging: healthy fit at this data size.");
@@ -4479,7 +4783,7 @@ function drawValidation(){
       gap>0.08?'<span style="color:var(--gold);font-weight:800">⚠ watch</span>':
       '<span style="color:var(--green);font-weight:800">✓ healthy</span>';
     return '<div class="bar-row" style="grid-template-columns:1fr auto auto"><span>'+esc(mm.name)+
-      '</span><span>gap '+pct1(gap)+'</span>'+flag+'</div>';
+      '</span><span>signed gap '+(gap>=0?"+":"−")+pct1(Math.abs(gap))+'</span>'+flag+'</div>';
   }).join("");
 }
 function drawArenaSurf(){
@@ -4515,6 +4819,14 @@ function drawArenaSurf(){
     g.fillStyle=cell.h>=0.5?"rgba(251,113,133,"+(0.35+cell.h*0.55)+")":"rgba(79,216,232,"+(0.9-cell.h*0.55)+")";
     g.fill();g.strokeStyle="rgba(10,15,36,.25)";g.lineWidth=0.6;g.stroke();
   });
+  g.fillStyle="#f6ecd9";g.font="600 12.5px IBM Plex Mono,monospace";g.textAlign="center";
+  var lx=project(3.6,-3.2,0),ly=project(-3.2,3.6,0),lz=project(-3.2,-3.2,1.08);
+  g.fillText("x₁ (-3.2 … 3.2)",lx[0],lx[1]+16);
+  g.fillText("x₂ (-3.2 … 3.2)",ly[0],ly[1]+16);
+  g.fillText("score P(B) ↑",lz[0],lz[1]);
+  [0,0.5,1].forEach(function(zv){var zp=project(-3.2,-3.2,zv);
+    g.fillText(zv.toFixed(1),zp[0]-22,zp[1]+4);});
+  g.textAlign="left";
 }
 
 
@@ -4551,6 +4863,18 @@ function profileCSV(){
   var out=document.getElementById("csvOut");
   if(rows.length<2){out.innerHTML='<div class="alert-box">Need a header row plus at least one data row.</div>';return;}
   var head=rows[0],data=rows.slice(1);
+  var problems=[];
+  var seenHead={};
+  head.forEach(function(h,j){
+    var name=(h||"").trim();
+    if(!name)problems.push("Header column "+(j+1)+" is empty — give it a name.");
+    else if(seenHead[name])problems.push("Header \""+name+"\" is duplicated (columns "+seenHead[name]+" and "+(j+1)+") — correlations use the first match.");
+    else seenHead[name]=j+1;
+  });
+  data.forEach(function(r,i){
+    if(r.length!==head.length)
+      problems.push("Row "+(i+2)+": expected "+head.length+" fields, found "+r.length+" — check for a missing comma or an unquoted comma inside a value.");
+  });
   var cols=head.map(function(h,j){
     var vals=data.map(function(r){return (r[j]===undefined?"":r[j]).trim();});
     var missing=vals.filter(function(v){return v==="";}).length;
@@ -4564,14 +4888,28 @@ function profileCSV(){
       min:numeric?sorted[0]:NaN,max:numeric?sorted[sorted.length-1]:NaN,outliers:outliers,
       uniq:new Set(vals.filter(function(v){return v!=="";})).size};
   });
+  cols.forEach(function(c,j){
+    if(c.numeric||!c.nums.length)return;
+    var bad=[];
+    data.forEach(function(r,i){
+      var v=(r[j]===undefined?"":r[j]).trim();
+      if(v!==""&&isNaN(+v))bad.push("row "+(i+2)+" = \""+v+"\"");
+    });
+    if(bad.length&&c.nums.length>=bad.length)
+      problems.push("Column \""+c.name+"\" is mostly numeric but has "+bad.length+" non-numeric value(s): "+
+        bad.slice(0,4).join(", ")+(bad.length>4?", …":"")+" — treated as text until fixed.");
+  });
   var html='<p role="status"><b>'+data.length+' rows × '+head.length+' columns</b> profiled live.</p>'+
-    '<table class="data"><thead><tr><th>Column</th><th>Type</th><th>Missing</th><th>Mean</th><th>Median</th><th>Range</th><th>IQR outliers</th></tr></thead><tbody>';
+    (problems.length?'<div class="alert-box" role="alert"><b>'+problems.length+' problem(s) found:</b><br>'+
+      problems.slice(0,8).map(esc).join("<br>")+(problems.length>8?"<br>…and "+(problems.length-8)+" more.":"")+'</div>':
+      '<div class="ok-box">✓ No structural problems: every row has '+head.length+' fields and headers are unique.</div>')+
+    '<div class="table-scroll"><table class="data"><thead><tr><th>Column</th><th>Type</th><th>Missing</th><th>Mean</th><th>Median</th><th>Range</th><th>IQR outliers</th></tr></thead><tbody>';
   cols.forEach(function(c){
     html+='<tr><td>'+esc(c.name)+'</td><td>'+(c.numeric?"numeric":"text ("+c.uniq+" unique)")+'</td><td>'+c.missing+
       '</td><td>'+(c.numeric?c.mean.toFixed(3):"—")+'</td><td>'+(c.numeric?c.median.toFixed(3):"—")+
       '</td><td>'+(c.numeric?c.min+" … "+c.max:"—")+'</td><td>'+(c.numeric?c.outliers:"—")+'</td></tr>';
   });
-  html+='</tbody></table>';
+  html+='</tbody></table></div>';
   var numCols=cols.filter(function(c){return c.numeric;});
   if(numCols.length>=2){
     html+='<h4 style="margin:18px 0 4px;font-family:var(--serif)">Correlation matrix (Pearson, pairwise complete)</h4>';
@@ -4600,7 +4938,9 @@ function profileCSV(){
 }
 function initData(){
   if(dataReady)return;dataReady=true;
-  document.getElementById("csvRun").addEventListener("click",profileCSV);
+  var csvTimer=null;
+  document.getElementById("csvIn").addEventListener("input",function(){
+    clearTimeout(csvTimer);csvTimer=setTimeout(profileCSV,350);});
   document.getElementById("csvFile").addEventListener("change",function(e){
     var f=e.target.files[0];if(!f)return;
     var reader=new FileReader();
@@ -4617,19 +4957,20 @@ function initData(){
   lab.select("scale","Scaling",[["standard","Standard"],["minmax","Min-max"]],"standard");
   lab.select("fit","Scaler fitted on",[["train","Train lane only ✓"],["full","ALL crates (leakage!)"]],"train");
   lab.draw=function(){
+    /* Identical delivery to Topic 6 (Wrangling): same seed, same 120 crates,
+       same outlier, same missing pattern at 15%. Split 84 train / 36 test. */
     var rng=mulberry32(23),raw=[];
-    for(var i=0;i<140;i++){var l=i%2;raw.push({x:(l?1.3:-1.3)+gauss(rng)*0.75,y:(l?-0.9:0.9)+gauss(rng)*0.75,label:l});}
-    raw[5].x=5.6;raw[5].y=4.9;
-    var train=raw.slice(0,98),test=raw.slice(98);
-    var withMiss=raw.map(function(p){return {x:rng()<0.12?null:p.x,y:rng()<0.12?null:p.y,label:p.label};});
-    var fitSet=lab.state.fit==="full"?withMiss:withMiss.slice(0,98);
+    for(var i=0;i<120;i++){var l=i%2;raw.push({x:(l?1.2:-1.2)+gauss(rng)*0.7,y:(l?-0.9:0.9)+gauss(rng)*0.7,label:l});}
+    raw[3].x=6.5;raw[3].y=5.8;
+    var withMiss=raw.map(function(p){return {x:rng()<0.15?null:p.x,y:rng()<0.15?null:p.y,label:p.label};});
+    var fitSet=lab.state.fit==="full"?withMiss:withMiss.slice(0,84);
     function fillVal(key){
       var vals=fitSet.map(function(p){return p[key];}).filter(function(v){return v!==null;}).sort(function(a,b){return a-b;});
       return lab.state.impute==="mean"?mean(vals):vals[Math.floor(vals.length/2)];
     }
     var fx=fillVal("x"),fy=fillVal("y");
     var imputed=withMiss.map(function(p){return {x:p.x===null?fx:p.x,y:p.y===null?fy:p.y,label:p.label};});
-    var fitImp=lab.state.fit==="full"?imputed:imputed.slice(0,98);
+    var fitImp=lab.state.fit==="full"?imputed:imputed.slice(0,84);
     var stats={};
     ["x","y"].forEach(function(k){
       var vals=fitImp.map(function(p){return p[k];});
@@ -4640,19 +4981,76 @@ function initData(){
       ["x","y"].forEach(function(k){o[k]=lab.state.scale==="standard"?(p[k]-stats[k].mu)/stats[k].sd
         :((p[k]-stats[k].mn)/(stats[k].mx-stats[k].mn)-0.5)*4;});
       return o;});
-    var c=lab.ctx();axes(c.g,c.w,c.h,DOM);
-    drawPts(c.g,c.w,c.h,pts.slice(0,98).filter(function(p){return Math.abs(p.x)<3.4&&Math.abs(p.y)<3.4;}),DOM,false);
-    drawPts(c.g,c.w,c.h,pts.slice(98).filter(function(p){return Math.abs(p.x)<3.4&&Math.abs(p.y)<3.4;}),DOM,true);
+    var c=lab.ctx(),g=c.g;
+    /* two labelled panels: BEFORE (raw, gaps shown) | AFTER (imputed + scaled) */
+    var padL=44,padR=12,padT=38,padB=42,gapW=26;
+    var pw=(c.w-padL-padR-gapW)/2,ph=c.h-padT-padB-24;
+    var side=Math.min(pw,ph);
+    function panel(ox,title,sub){
+      g.strokeStyle=themeGrid();g.strokeRect(ox,padT,side,side);
+      g.fillStyle=themeInk();g.font="700 13px Public Sans,sans-serif";g.textAlign="center";
+      g.fillText(title,ox+side/2,20);
+      g.font="11px IBM Plex Mono,monospace";g.fillText(sub,ox+side/2,padT+side+17);
+      g.textAlign="right";
+      [-3,0,3].forEach(function(v){
+        var py=padT+side-(v+3.4)/6.8*side;
+        g.fillText(String(v),ox-6,py+4);});
+      g.textAlign="center";
+      [-3,0,3].forEach(function(v){
+        var px=ox+(v+3.4)/6.8*side;
+        g.fillText(String(v),px,padT+side+32);});
+      g.textAlign="left";
+      return function(x,y){return [ox+(x+3.4)/6.8*side,padT+side-(y+3.4)/6.8*side];};
+    }
+    var mapB=panel(padL,"BEFORE — raw crates","x₁ raw units →");
+    var mapA=panel(padL+side+gapW,"AFTER — imputed + "+lab.state.scale+" scaled","x₁ scaled →");
+    g.save();g.translate(13,padT+side/2);g.rotate(-Math.PI/2);
+    g.fillStyle=themeInk();g.font="600 12px IBM Plex Mono,monospace";g.textAlign="center";
+    g.fillText("x₂ →",0,0);g.restore();g.textAlign="left";
+    chartLegend(g,padL+side+gapW,20,[{color:"#4fd8e8",label:"A train"},
+      {color:"#fb7185",label:"B train"},{color:"#4fd8e8",label:"test ring",ring:true}]);
+    withMiss.forEach(function(p,i){
+      if(p.x===null||p.y===null){
+        var q=mapB(clamp(p.x===null?0:p.x,-3.4,3.4),clamp(p.y===null?0:p.y,-3.4,3.4));
+        g.strokeStyle="#f87171";g.lineWidth=2;
+        g.beginPath();g.moveTo(q[0]-5,q[1]-5);g.lineTo(q[0]+5,q[1]+5);
+        g.moveTo(q[0]+5,q[1]-5);g.lineTo(q[0]-5,q[1]+5);g.stroke();
+        return;
+      }
+      if(Math.abs(p.x)>3.4||Math.abs(p.y)>3.4)return;
+      var q2=mapB(p.x,p.y);
+      g.beginPath();g.arc(q2[0],q2[1],4.2,0,Math.PI*2);
+      if(i>=84){g.strokeStyle=p.label?"#fb7185":"#4fd8e8";g.lineWidth=2.2;g.stroke();}
+      else{g.fillStyle=p.label?"#fb7185":"#4fd8e8";g.fill();}
+    });
+    g.fillStyle="#f87171";g.font="11.5px Public Sans,sans-serif";
+    g.fillText("✕ = missing value (plotted at 0 on the missing axis)",padL,padT+side+52> c.h-4?c.h-4:padT+side+52);
+    pts.forEach(function(p,i){
+      if(Math.abs(p.x)>3.4||Math.abs(p.y)>3.4)return;
+      var q=mapA(p.x,p.y);
+      g.beginPath();g.arc(q[0],q[1],i>=84?5.5:4.2,0,Math.PI*2);
+      if(i>=84){g.strokeStyle=p.label?"#fb7185":"#4fd8e8";g.lineWidth=2.4;g.stroke();}
+      else{g.fillStyle=p.label?"#fb7185":"#4fd8e8";g.fill();
+        g.strokeStyle="rgba(10,15,36,.55)";g.lineWidth=1;g.stroke();}
+    });
     var out=document.getElementById("prepOut");
+    /* Topic 6 fill (all 120 crates) for the consistency check */
+    function allFill(key){
+      var vals=withMiss.map(function(p){return p[key];}).filter(function(v){return v!==null;}).sort(function(a,b){return a-b;});
+      return lab.state.impute==="mean"?mean(vals):vals[Math.floor(vals.length/2)];
+    }
+    var consistency=" Same crates as Topic 6: its all-120 "+lab.state.impute+" x-fill is "+allFill("x").toFixed(2)+
+      "; here the fill is "+fx.toFixed(2)+" because it is fitted on the 84 train crates only — that difference is the leakage lesson, not a discrepancy.";
     if(lab.state.fit==="full"){
-      out.innerHTML='<div class="alert-box" role="alert">🚨 <b>Red AGV on the leakage shortcut!</b> Scaler mean x='+
-        stats.x.mu.toFixed(3)+' was computed including sealed test crates. Every downstream score is now suspect — JUDGE VALID stamps REJECTED. Switch back to train-only.</div>';
+      out.innerHTML='<div class="alert-box" role="alert">🚨 <b>Red AGV on the leakage shortcut!</b> Imputation and scaler statistics (mean x='+
+        stats.x.mu.toFixed(3)+') were computed including the 36 sealed test crates. Every downstream score is now suspect — JUDGE VALID stamps REJECTED. Switch back to train-only.'+consistency+'</div>';
     }else{
       out.innerHTML='<div class="ok-box">✓ Honest line: imputation ('+lab.state.impute+', x-fill '+fx.toFixed(2)+
-        ') and '+lab.state.scale+' scaling fitted on the 98 train crates only, then applied to the 42 sealed test rings.</div>';
+        ', y-fill '+fy.toFixed(2)+') and '+lab.state.scale+' scaling fitted on the 84 train crates only, then applied to the 36 sealed test rings.'+consistency+'</div>';
     }
   };
   lab.draw();
+  window.__redrawPrep=function(){lab.draw();};
   /* HTML extractor */
   document.getElementById("htmlRun").addEventListener("click",function(){
     var html=document.getElementById("htmlIn").value;
@@ -4668,8 +5066,8 @@ function initData(){
       return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(",");}).join("\n");
     document.getElementById("htmlDownload").disabled=false;
     out.innerHTML='<p role="status">Extracted <b>'+rows.length+' rows × '+(rows[0]?rows[0].length:0)+' columns</b>.</p>'+
-      '<table class="data"><tbody>'+rows.slice(0,8).map(function(r){
-        return "<tr>"+r.map(function(c){return "<td>"+esc(c)+"</td>";}).join("")+"</tr>";}).join("")+"</tbody></table>"+
+      '<div class="table-scroll"><table class="data"><tbody>'+rows.slice(0,8).map(function(r){
+        return "<tr>"+r.map(function(c){return "<td>"+esc(c)+"</td>";}).join("")+"</tr>";}).join("")+"</tbody></table></div>"+
       (rows.length>8?'<p style="color:var(--muted)">…and '+(rows.length-8)+' more rows in the download.</p>':"");
   });
   document.getElementById("htmlDownload").addEventListener("click",function(){
@@ -4680,21 +5078,24 @@ function initData(){
   });
   /* dataset cards */
   var DS=[
-   ["Iris","150 × 4","Fisher (1936), via UCI ML Repository. 3 species × 50, sepal/petal cm.","CC BY 4.0 (UCI). Tiny, clean, almost separable — a teaching classic, not a benchmark of difficulty."],
-   ["Wine","178 × 13","Forina et al., UCI. Chemical analysis of wines from 3 cultivars.","CC BY 4.0 (UCI). Feature scales differ wildly — scaling matters."],
-   ["Breast Cancer WDBC","569 × 30","Wolberg, Street & Mangasarian, Univ. of Wisconsin via UCI. Digitised FNA images.","CC BY 4.0 (UCI). Medical context: errors are asymmetric — recall matters."],
-   ["Diabetes","442 × 10","Efron et al. (2004) LARS paper data, via scikit-learn. Disease progression, 1 year.","Bundled with scikit-learn (BSD). Regression target; features pre-standardised."],
-   ["LFW Faces","200 patches used","Labelled Faces in the Wild (Huang et al., UMass). Face patches for HOG detection.","Research use; demographic skew documented — audit bias before any deployment. Detection only here, never identification."],
-   ["FMCG teaching set","100 SKUs × weeks","Synthetic, generated in-page with a fixed seed for the semester project.","Labelled synthetic. Method artefact only — not warehouse evidence."]
+   ["Iris","150 × 4","Fisher (1936), via UCI ML Repository. 3 species × 50, sepal/petal cm.","CC BY 4.0 (UCI). Tiny, clean, almost separable — a teaching classic, not a benchmark of difficulty.","https://doi.org/10.24432/C56C76","UCI DOI: 10.24432/C56C76"],
+   ["Wine","178 × 13","Forina et al., UCI. Chemical analysis of wines from 3 cultivars.","CC BY 4.0 (UCI). Feature scales differ wildly — scaling matters.","https://doi.org/10.24432/C5PC7J","UCI DOI: 10.24432/C5PC7J"],
+   ["Breast Cancer WDBC","569 × 30","Wolberg, Street & Mangasarian, Univ. of Wisconsin via UCI. Digitised FNA images.","CC BY 4.0 (UCI). Medical context: errors are asymmetric — recall matters.","https://doi.org/10.24432/C5DW2B","UCI DOI: 10.24432/C5DW2B"],
+   ["Diabetes","442 × 10","Efron et al. (2004) LARS paper data, via scikit-learn. Disease progression, 1 year.","Bundled with scikit-learn (BSD). Regression target; features pre-standardised.","https://scikit-learn.org/1.5/api/sklearn.datasets.html","scikit-learn datasets reference"],
+   ["LFW Faces","200 patches used","Labelled Faces in the Wild (Huang et al., UMass). Face patches for HOG detection.","Research use; demographic skew documented — audit bias before any deployment. Detection only here, never identification.","https://scikit-learn.org/1.5/api/sklearn.datasets.html","scikit-learn LFW loaders"],
+   ["FMCG teaching set","100 SKUs × weeks","Synthetic, generated in-page with a fixed seed for the semester project.","Labelled synthetic. Method artefact only — not warehouse evidence.","",""]
   ];
   document.getElementById("datasetGrid").innerHTML=DS.map(function(d){
     return '<div class="panel ds-card"><span class="shape">'+esc(d[1])+'</span><h3>'+esc(d[0])+
-      '</h3><p>'+esc(d[2])+'</p><p style="font-size:.9rem">'+esc(d[3])+'</p></div>';}).join("");
+      '</h3><p>'+esc(d[2])+'</p><p style="font-size:.9rem">'+esc(d[3])+'</p>'+
+      (d[4]?'<p style="font-size:.9rem">Source: <a href="'+d[4]+'" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700">'+esc(d[5])+' ↗</a></p>':
+            '<p style="font-size:.9rem">Source: generated in this page (seed 2026) — no external provenance to cite.</p>')+
+      '</div>';}).join("");
   /* iris table + CV */
   document.getElementById("irisTable").innerHTML=
-    '<table class="data"><thead><tr><th>Sepal L</th><th>Sepal W</th><th>Petal L</th><th>Petal W</th><th>Species</th></tr></thead><tbody>'+
+    '<div class="table-scroll"><table class="data"><thead><tr><th>Sepal L</th><th>Sepal W</th><th>Petal L</th><th>Petal W</th><th>Species</th></tr></thead><tbody>'+
     IRIS.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td><td>"+
-      ["setosa","versicolor","virginica"][r[4]]+"</td></tr>";}).join("")+"</tbody></table>";
+      ["setosa","versicolor","virginica"][r[4]]+"</td></tr>";}).join("")+"</tbody></table></div>";
   document.getElementById("irisRun").addEventListener("click",runIrisCV);
 }
 function runIrisCV(){
@@ -4732,12 +5133,12 @@ function runIrisCV(){
     results.tree.push(acc(Xte.map(function(x){return tm.predict(x);})));
   });
   var names={knn:"KIRA · k-NN (k=5)",logreg:"LOGI · Logistic (one-vs-rest)",tree:"SYLVA · Decision Tree (depth 4)"};
-  var html='<table class="data"><thead><tr><th>Model</th><th>Fold accuracies</th><th>Mean ± sd</th></tr></thead><tbody>';
+  var html='<div class="table-scroll"><table class="data"><thead><tr><th>Model</th><th>Fold accuracies</th><th>Mean ± sd</th></tr></thead><tbody>';
   Object.keys(results).forEach(function(k){
     html+='<tr><td>'+names[k]+'</td><td>'+results[k].map(function(v){return pct1(v);}).join(" · ")+
       '</td><td><b>'+pct1(mean(results[k]))+' ± '+pct1(sd(results[k]))+'</b></td></tr>';
   });
-  html+='</tbody></table><p style="font-size:.92rem;color:var(--muted)">Stratified 5-fold, scaler refit per fold on train only, seed 42. 30 real Iris records — small-sample spread is part of the lesson.</p>';
+  html+='</tbody></table></div><p style="font-size:.92rem;color:var(--muted)">Stratified 5-fold, scaler refit per fold on train only, seed 42. 30 real Iris records — small-sample spread is part of the lesson.</p>';
   document.getElementById("irisOut").innerHTML=html;
 }
 /* ================= project ================= */
@@ -4849,19 +5250,20 @@ function drawProject(){
   }
   var best=curve.reduce(function(b,p){return p[1]<b[1]?p:b;},curve[0]);
   var c=fitLab(document.getElementById("costCanvas"));
-  lineChart(c.g,c.w,c.h,[{label:"Total cost (PKR k)",color:"#e8b34b",pts:curve},
-    {label:"You",color:"#fb7185",dots:true,pts:[[lab.state.thr,cost]]},
-    {label:"Cheapest",color:"#4ade80",dots:true,pts:[best]}],"threshold","cost");
+  lineChart(c.g,c.w,c.h,[{label:"Total cost",color:"#e8b34b",pts:curve},
+    {label:"Your threshold",color:"#fb7185",dots:true,pts:[[lab.state.thr,cost]]},
+    {label:"Cheapest threshold",color:"#4ade80",dots:true,pts:[best]}],
+    "decision threshold →","total cost (PKR thousands) →");
   lab.say("<b>"+esc(project.models[lab.state.model].name)+"</b> @ threshold "+lab.state.thr.toFixed(2)+
     ": precision "+pct1(m.prec)+" · recall "+pct1(m.rec)+" · missed stockouts "+m.fn+" · false alarms "+m.fp+
-    " · total cost <b>PKR "+cost.toLocaleString()+"k</b> (cheapest ≈ "+best[0].toFixed(2)+" → PKR "+Math.round(best[1]).toLocaleString()+"k). Synthetic teaching data.");
-  var html='<table class="data"><thead><tr><th>Model</th><th>Test acc</th><th>AUC</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>';
+    " · total cost <b>PKR "+Math.round(cost).toLocaleString()+" thousand</b> (cheapest ≈ threshold "+best[0].toFixed(2)+" → PKR "+Math.round(best[1]).toLocaleString()+" thousand). Costs use all 1,200 test records. Synthetic teaching data.");
+  var html='<div class="table-scroll"><table class="data"><thead><tr><th>Model</th><th>Test acc</th><th>AUC</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>';
   Object.keys(project.models).forEach(function(k){
     var mm=metricsFrom(projectScores(k),labels,lab.state.thr);
     html+='<tr'+(k===lab.state.model?' class="best"':'')+'><td>'+esc(project.models[k].name)+'</td><td>'+pct1(mm.acc)+
       '</td><td>'+mm.auc.toFixed(3)+'</td><td>'+pct1(mm.prec)+'</td><td>'+pct1(mm.rec)+'</td><td>'+mm.f1.toFixed(3)+'</td></tr>';
   });
-  html+='</tbody></table>';
+  html+='</tbody></table></div>';
   document.getElementById("projectTable").innerHTML=html;
   drawWarehouse();
 }
@@ -4885,21 +5287,27 @@ function drawWarehouse(){
     g.fillText(cw<46?String(r.sku):"SKU-"+r.sku,x+cw/2,y+ch/2+1);
     g.font="10px IBM Plex Mono,monospace";g.fillText(pct1(risk),x+cw/2,y+ch/2+14);
     g.textAlign="left";
-    if(risk>=lab.state.thr)flagged.push({x:x+cw/2,y:y+ch/2,sku:r.sku});
+    if(risk>=lab.state.thr)flagged.push({x:x,y:y,sku:r.sku,risk:risk});
   });
-  flagged.slice(0,6).forEach(function(f,i){
-    var t=(project.agvT+i*0.17)%1;
-    var ax=20+(f.x-20)*t,ay=c.h-16+(f.y-(c.h-16))*t;
+  /* Policy, drawn literally: an AGV badge sits on every SKU at/above the
+     threshold and on no other cell. Badges pulse so dispatch reads as live. */
+  var pulse=0.5+0.5*Math.sin(project.agvT*22);
+  flagged.forEach(function(f){
+    var bw=Math.min(34,cw-8),bh=15;
+    var bx=f.x+cw-bw-4,by=f.y+4;
     g.fillStyle="#e8b34b";g.strokeStyle="#0a0f24";g.lineWidth=1.6;
-    g.beginPath();if(g.roundRect)g.roundRect(ax-13,ay-9,26,18,5);else g.rect(ax-13,ay-9,26,18);
+    g.beginPath();if(g.roundRect)g.roundRect(bx,by,bw,bh,5);else g.rect(bx,by,bw,bh);
     g.fill();g.stroke();
-    g.fillStyle="#241a05";g.font="700 9px IBM Plex Mono,monospace";g.textAlign="center";
-    g.fillText("AGV",ax,ay+3);g.textAlign="left";
+    g.fillStyle="rgba(36,26,5,"+(0.55+0.45*pulse)+")";
+    g.beginPath();g.arc(bx+8,by+bh/2,3,0,Math.PI*2);g.fill();
+    g.fillStyle="#241a05";g.font="700 9.5px IBM Plex Mono,monospace";g.textAlign="center";
+    g.fillText("AGV",bx+bw/2+4,by+bh/2+3.5);g.textAlign="left";
   });
   document.getElementById("warehouseReadout").innerHTML=
-    "<b>"+flagged.length+" of 100 SKUs</b> above threshold "+lab.state.thr.toFixed(2)+
-    " in the latest test week — AGVs dispatched to the first "+Math.min(6,flagged.length)+
-    ". Risk from "+esc(model.name)+" on synthetic teaching data.";
+    "<b>"+flagged.length+" of 100 SKUs</b> at/above threshold "+lab.state.thr.toFixed(2)+
+    " in the latest test week (week 39) — every one carries an AGV badge, and no below-threshold SKU does. "+
+    "That 100 is one week; the model table and cost curve use all 1,200 test records (100 SKUs × 12 weeks). "+
+    "Risk from "+esc(model.name)+" on synthetic teaching data.";
 }
 /* ================= evidence ================= */
 var evidenceReady=false;
@@ -4920,19 +5328,25 @@ function initEvidence(){
    ["Synthetic data honesty?","Labelled synthetic, seeded, used for method demonstration — never quoted as real-world performance."]
   ];
   document.getElementById("flashGrid").innerHTML=CARDS.map(function(c,i){
-    return '<button class="flash" aria-label="Flashcard '+(i+1)+': '+esc(c[0])+' Tap to flip."><span class="flash-in">'+
+    return '<button class="flash" aria-label="Flashcard '+(i+1)+': '+esc(c[0])+' Tap to reveal the defence."><span class="flash-in">'+
       '<span class="flash-face"><span class="tag">Viva Q'+(i+1)+'</span><b>'+esc(c[0])+'</b><p>Tap to reveal the defence →</p></span>'+
-      '<span class="flash-face back"><span class="tag">Defence</span><p>'+esc(c[1])+'</p></span></span></button>';
+      '<span class="flash-face back"><span class="tag">Defence</span><p class="answer-slot">Tap to reveal…</p></span></span></button>';
   }).join("");
-  Array.prototype.forEach.call(document.querySelectorAll(".flash"),function(f){
-    f.addEventListener("click",function(){f.classList.toggle("flipped");});
+  Array.prototype.forEach.call(document.querySelectorAll(".flash"),function(f,i){
+    f.addEventListener("click",function(){
+      var slot=f.querySelector(".answer-slot");
+      if(!f.classList.contains("flipped")){slot.textContent=CARDS[i][1];}
+      f.classList.toggle("flipped");
+      if(!f.classList.contains("flipped")){
+        setTimeout(function(){slot.textContent="Tap to reveal…";},600);}
+    });
   });
   document.getElementById("pythonIndex").innerHTML=TOPICS.map(function(t){
     return '<li><a href="#/topic/'+t.id+'">Topic '+t.n+': '+esc(t.title)+'</a> — sklearn companion in Code It</li>';}).join("");
   document.getElementById("printTable").innerHTML=
-    '<table class="data"><thead><tr><th>#</th><th>Criterion</th><th>Marks</th><th>Evidence in Eigenarium</th></tr></thead><tbody>'+
+    '<div class="table-scroll"><table class="data"><thead><tr><th>#</th><th>Criterion</th><th>Marks</th><th>Evidence in Eigenarium</th></tr></thead><tbody>'+
     RUBRIC.map(function(r,i){return "<tr><td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td>"+r.marks+"</td><td>"+esc(r.ev)+"</td></tr>";}).join("")+
-    '<tr><td></td><td><b>Total</b></td><td><b>100</b></td><td>Examiner Tour walks all twelve stops in the Evidence door.</td></tr></tbody></table>';
+    '<tr><td></td><td><b>Total</b></td><td><b>100</b></td><td>Examiner Tour walks all twelve stops (Home plus six doors).</td></tr></tbody></table></div>';
 }
 
 
@@ -4979,7 +5393,13 @@ function route(){
   if(door==="data")initData();
   if(door==="project")initProject();
   if(door==="evidence")initEvidence();
-  if(door==="home")refreshContinue();
+  if(door==="home"){refreshContinue();
+    var kr=document.getElementById("kRange"),nr=document.getElementById("noiseRange");
+    if(kr){kr.value=knn.k;document.getElementById("kOut").textContent="k = "+knn.k;}
+    if(nr){nr.value=knn.noise;document.getElementById("noiseOut").textContent=knn.noise.toFixed(2);}
+    document.getElementById("shapeMoons").setAttribute("aria-pressed",String(knn.shape==="moons"));
+    document.getElementById("shapeBlobs").setAttribute("aria-pressed",String(knn.shape==="blobs"));
+    setTimeout(function(){drawKnn();},30);}
   document.title="Eigenarium — "+({home:"The Robot Commonwealth",atlas:"Atlas",instruments:"Instruments",
     arena:"Arena",data:"Data",project:"Project",evidence:"Evidence"}[door]||"The Robot Commonwealth");
   window.scrollTo(0,0);
@@ -4990,6 +5410,10 @@ document.getElementById("themeBtn").addEventListener("click",function(){
   setTimeout(function(){
     if(arena.ready&&!document.getElementById("arenaView").classList.contains("view-hidden"))drawArena();
     if(project.ready&&!document.getElementById("projectView").classList.contains("view-hidden"))drawProject();
+    if(dataReady&&!document.getElementById("dataView").classList.contains("view-hidden")&&window.__redrawPrep)window.__redrawPrep();
+    if(!document.getElementById("instrumentsView").classList.contains("view-hidden")&&window.__redrawInstruments)window.__redrawInstruments();
+    if(!document.getElementById("topicView").classList.contains("view-hidden")&&window.__redrawTopic)window.__redrawTopic();
+    window.dispatchEvent(new Event("resize"));
   },40);
 });
 /* ================= boot ================= */
