@@ -164,8 +164,8 @@ html[data-theme="light"] #knnCanvas{background:#fdf6e3}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin:12px 2px 4px}
 .legend i{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-1px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:16px}
-.ctl label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:6px}
-.ctl label output{font-family:var(--mono);color:var(--gold)}
+.ctl label{display:flex;justify-content:space-between;gap:14px;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.ctl label output{font-family:var(--mono);color:var(--gold);flex:0 0 auto;white-space:nowrap;margin-left:auto}
 input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin:0}
 .seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .seg button{flex:1;background:transparent;border:0;color:var(--muted);font-weight:700;padding:0 10px}
@@ -4602,7 +4602,7 @@ function initInstruments(){
     g.save();g.translate(14,padT+ph/2);g.rotate(-Math.PI/2);
     g.fillText("count per bin →",0,0);g.restore();
     chartLegend(g,padL,18,[{color:"#4fd8e8",label:"sample histogram"},
-      {color:"#e8b34b",label:"normal density N(μ,σ²)",line:true}],c.w-padL-10);
+      {color:"#e8b34b",label:"normal curve N(μ,σ²) (scaled to counts)",line:true}],c.w-padL-10);
     bins.forEach(function(v,i){
       var bw=pw/28,bh=v/mx*ph;
       g.fillStyle="rgba(79,216,232,.75)";g.fillRect(padL+i*bw+1,padT+ph-bh,bw-2,bh);});
@@ -4928,11 +4928,13 @@ function drawArenaSurf(){
   });
   g.fillStyle="#f6ecd9";g.font="600 12.5px IBM Plex Mono,monospace";g.textAlign="center";
   var lx=project(3.6,-3.2,0),ly=project(-3.2,3.6,0),lz=project(-3.2,-3.2,1.08);
-  g.fillText("x₁ (-3.2 … 3.2)",lx[0],lx[1]+16);
-  g.fillText("x₂ (-3.2 … 3.2)",ly[0],ly[1]+16);
-  g.fillText("score P(B) ↑",lz[0],lz[1]);
+  function clampLabel(text,x){var half=g.measureText(text).width/2+8;
+    return clamp(x,half,Math.max(half,c.w-half));}
+  g.fillText("x₁ (-3.2 … 3.2)",clampLabel("x₁ (-3.2 … 3.2)",lx[0]),clamp(lx[1]+16,14,c.h-6));
+  g.fillText("x₂ (-3.2 … 3.2)",clampLabel("x₂ (-3.2 … 3.2)",ly[0]),clamp(ly[1]+16,14,c.h-6));
+  g.fillText("score P(B) ↑",clampLabel("score P(B) ↑",lz[0]),clamp(lz[1],14,c.h-6));
   [0,0.5,1].forEach(function(zv){var zp=project(-3.2,-3.2,zv);
-    g.fillText(zv.toFixed(1),zp[0]-22,zp[1]+4);});
+    g.fillText(zv.toFixed(1),clamp(zp[0]-22,16,c.w-16),clamp(zp[1]+4,12,c.h-6));});
   g.textAlign="left";
 }
 
@@ -5148,10 +5150,15 @@ function initData(){
       var vals=withMiss.map(function(p){return p[key];}).filter(function(v){return v!==null;}).sort(function(a,b){return a-b;});
       return lab.state.impute==="mean"?mean(vals):vals[Math.floor(vals.length/2)];
     }
-    var consistency=" Same 120 crates and missing pattern as Topic 6: the Topic 6 "+lab.state.impute+
-      " fill over all 120 crates is x = "+allFill("x").toFixed(2)+", y = "+allFill("y").toFixed(2)+
-      " (identical there and here). This panel instead fits its fill on the 84 train crates only (x = "+fx.toFixed(2)+
-      ", y = "+fy.toFixed(2)+") — fitting on all 120 would leak the test lane, which is exactly the lesson.";
+    function trainFill(key){
+      var vals=withMiss.slice(0,84).map(function(p){return p[key];}).filter(function(v){return v!==null;}).sort(function(a,b){return a-b;});
+      return lab.state.impute==="mean"?mean(vals):vals[Math.floor(vals.length/2)];
+    }
+    var consistency=" Same 120 crates and missing pattern as Topic 6: computed over all 120 crates, the "+
+      lab.state.impute+" fill is x = "+allFill("x").toFixed(2)+", y = "+allFill("y").toFixed(2)+
+      " — that all-120 value matches Topic 6 exactly. The train-only fit (84 train crates only: x = "+
+      trainFill("x").toFixed(2)+", y = "+trainFill("y").toFixed(2)+
+      ") differs slightly by design: it is the leakage-safe fit, because fitting on all 120 would leak the test lane — which is exactly the lesson.";
     if(lab.state.fit==="full"){
       out.innerHTML='<div class="alert-box" role="alert">🚨 <b>Red AGV on the leakage shortcut!</b> Imputation and scaler statistics (mean x='+
         stats.x.mu.toFixed(3)+') were computed including the 36 sealed test crates. Every downstream score is now suspect — JUDGE VALID stamps REJECTED. Switch back to train-only.'+consistency+'</div>';
