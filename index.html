@@ -408,6 +408,12 @@ html[data-theme="light"] .scene-robots .cap{color:#6d6890}
 .ritual-grid{grid-template-columns:minmax(0,1fr);max-width:940px}
 .index-list a{display:inline-block;padding:5px 0}
 .flash-face .answer-slot{color:var(--muted)}
+.gap-row{display:grid;grid-template-columns:minmax(120px,1fr) auto auto;gap:10px;align-items:center;margin:9px 0;font-size:.92rem}
+.gap-row .gap-name{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.search-results button{width:100%}
+.search-results button>span:last-child{flex:1;min-width:0}
+.search-results small{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:680px){.gap-row{grid-template-columns:minmax(0,1fr) auto}.gap-row>*:last-child{grid-column:2}}
 @media (max-width:680px){
   .header-in{gap:7px}
   .search-btn .search-word{display:none}
@@ -765,7 +771,7 @@ accuracy_score(y_test,
       <div class="grid2">
         <div class="panel">
           <h3>λ Eigen-instrument — directions that survive</h3>
-          <p>Set matrix A. The grid transforms; eigenvector arrows (gold, rose) keep their direction and only stretch by λ. Complex eigenvalues mean rotation <em>plus</em> scaling (a spiral) — no real direction survives unchanged.</p>
+          <p>Set matrix A. For a real eigenvalue λ, an eigenvector keeps its line: A·v = λv stretches it when λ&gt;1, shrinks it when 0&lt;λ&lt;1, and flips it to the opposite ray only when λ&lt;0. A complex-conjugate pair means rotation <em>plus</em> scaling by the modulus (a spiral) — there is no real eigenvector.</p>
           <canvas id="eigenCanvas" class="lab-canvas" role="img" aria-label="Eigenvector instrument: transformed grid with eigenvector arrows"></canvas>
           <div class="lab-controls" id="eigenControls"></div>
           <div class="lab-readout" id="eigenReadout" role="status"></div>
@@ -817,7 +823,7 @@ accuracy_score(y_test,
         <div class="ritual-col">
           <div class="panel">
             <h3>Match controls</h3>
-            <p style="font-size:.92rem">Fixed hyperparameters (same for every seed): <b>k-NN</b> k=5, Euclidean · <b>Logistic</b> lr 0.35, 260 full-batch epochs, L2 0.001 · <b>Naive Bayes</b> Gaussian, variance floor 1e-6 · <b>Tree</b> depth 5, min-leaf 3, Gini · <b>Forest</b> 31 trees, depth 6, min-leaf 2, bootstrap, 75% features per split · <b>SVM (RBF)</b> C=2.5, γ=0.25, trained by SMO. The 20-seed sweep uses identical settings except a 15-tree forest, for speed.</p>
+            <p style="font-size:.92rem">Fixed hyperparameters (same for every seed): <b>k-NN</b> k=5, Euclidean · <b>Logistic</b> lr 0.35, 260 full-batch epochs, L2 0.001 · <b>Naive Bayes</b> Gaussian, variance floor 1e-6 · <b>Tree</b> depth 5, min-leaf 3, Gini · <b>Forest</b> 31 trees, depth 6, min-leaf 2, bootstrap, 75% features per split · <b>SVM (RBF)</b> C=2.5, γ=0.25, trained by SMO. The 20-seed sweep uses identical settings except a 15-tree forest, for speed. Arena k-NN is a separate benchmark delivery — 260 synthetic crates (seed 42, reseeds change it), split 182 train / 78 test on a wider feature scale — so its metrics legitimately differ from KIRA's canonical home/Topic 9 lab (180 crates, seed 7, 126/54). Same k=5, different crates: compare models within each lane, not across lanes.</p>
             <div class="lab-controls" id="arenaControls"></div>
             <div class="lab-btns">
               <button class="btn gold" id="arenaTrain">↻ Retrain all six</button>
@@ -889,7 +895,7 @@ accuracy_score(y_test,
             <h3>Wash &amp; Scale — leakage check</h3>
             <p>The <em>same</em> 120 seeded crates as Topic 6 (Wrangling), split 84 train / 36 test, with the same missing-value pattern. Choose imputation and scaling, then try fitting the scaler on <em>all</em> crates — VALID is watching. Left panel: before. Right panel: after.</p>
             <div class="lab-controls" id="prepControls"></div>
-            <canvas id="prepCanvas" class="lab-canvas" style="height:330px" role="img" aria-label="Scatter of data before and after preprocessing"></canvas>
+            <canvas id="prepCanvas" class="lab-canvas" style="height:392px" role="img" aria-label="Scatter of data before and after preprocessing"></canvas>
             <div id="prepOut"></div>
           </div>
           <div class="panel">
@@ -928,7 +934,7 @@ accuracy_score(y_test,
         <div class="panel">
           <h3>Warehouse — live risk map</h3>
           <p>Each shelf cell is a SKU, coloured by predicted 7-day stockout risk. Gold AGVs drive to SKUs above your decision threshold.</p>
-          <canvas id="warehouseCanvas" class="lab-canvas" role="img" aria-label="Warehouse shelf grid coloured by stockout risk with AGVs restocking flagged SKUs"></canvas>
+          <canvas id="warehouseCanvas" class="lab-canvas" style="height:560px" role="img" aria-label="Warehouse shelf grid coloured by stockout risk with AGVs restocking flagged SKUs"></canvas>
           <div class="legend"><span><i style="background:#4ade80"></i>Safe</span><span><i style="background:#e8b34b"></i>Watch</span><span><i style="background:#f87171"></i>At/above threshold — restock</span><span><i style="background:#e8b34b;border-radius:3px"></i>AGV badge = dispatched to that SKU</span><span>Cell shows SKU and predicted risk %</span></div>
           <div class="lab-readout" id="warehouseReadout" role="status"></div>
         </div>
@@ -3211,65 +3217,149 @@ function evalModel(model,pts,thr){
 }
 /* canvas helpers */
 function fitLab(cv){var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
-  cv.width=Math.max(280,r.width)*dpr;cv.height=Math.max(200,r.height)*dpr;
+  var w=r.width>10?r.width:640,h=r.height>10?r.height:360;
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
   var g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
-  return {g:g,w:Math.max(280,r.width),h:Math.max(200,r.height)};}
+  g.clearRect(0,0,w,h);
+  return {g:g,w:w,h:h};}
 function themeInk(){return document.documentElement.getAttribute("data-theme")==="light"?"#211c45":"#f6ecd9";}
 function themeGrid(){return document.documentElement.getAttribute("data-theme")==="light"?"rgba(43,36,84,.16)":"rgba(246,236,217,.14)";}
-function axes(g,w,h,dom){
-  g.strokeStyle=themeGrid();g.lineWidth=1;
-  for(var v=Math.ceil(dom[0]);v<=dom[1];v++){
-    var px=(v-dom[0])/(dom[1]-dom[0])*w,py=h-(v-dom[0])/(dom[1]-dom[0])*h;
-    g.beginPath();g.moveTo(px,0);g.lineTo(px,h);g.stroke();
-    g.beginPath();g.moveTo(0,py);g.lineTo(w,py);g.stroke();
-  }
+/* One inset plot rectangle shared by pxOf/drawBoundary/drawPts/axes, so
+   tick labels, axis labels and the legend live in real margins and can
+   never be painted over by (or clipped by) the data. */
+function plotRect(w,h){
+  var l=w<430?50:56;
+  return {x:l,y:48,w:Math.max(120,w-l-18),h:Math.max(120,h-48-50)};
 }
-function pxOf(x,y,w,h,dom){return [(x-dom[0])/(dom[1]-dom[0])*w,h-(y-dom[0])/(dom[1]-dom[0])*h];}
+function chartLegend(g,x,y,items,maxW){
+  if(!items||!items.length)return 0;
+  g.save();
+  g.font="600 11.5px Public Sans,sans-serif";g.textAlign="left";g.textBaseline="middle";
+  var cx=x,cy=y,rows=1;
+  items.forEach(function(it){
+    var tw=g.measureText(it.label).width,iw=24+tw+16;
+    if(cx>x&&cx+iw>x+maxW){cx=x;cy+=18;rows++;}
+    if(it.line){g.strokeStyle=it.color;g.lineWidth=3;g.beginPath();
+      g.moveTo(cx,cy);g.lineTo(cx+18,cy);g.stroke();}
+    else if(it.ring){g.strokeStyle=it.color;g.lineWidth=2.2;g.beginPath();
+      g.arc(cx+8,cy,5.5,0,Math.PI*2);g.stroke();}
+    else{g.fillStyle=it.color;g.beginPath();g.arc(cx+8,cy,5,0,Math.PI*2);g.fill();
+      g.strokeStyle="rgba(10,15,36,.5)";g.lineWidth=1;g.stroke();}
+    g.fillStyle=themeInk();g.fillText(it.label,cx+24,cy+0.5);
+    cx+=iw;
+  });
+  g.restore();
+  return rows*18;
+}
+function niceTicks(lo,hi,n){
+  n=n||6;var span=hi-lo;if(!(span>0))return [lo];
+  var raw=span/n,mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10));
+  var step=mag;[[1],[2],[2.5],[5],[10]].forEach(function(c){
+    if(raw>=c[0]*mag)step=c[0]*mag;});
+  var out=[],v=Math.ceil(lo/step-1e-9)*step;
+  for(;v<=hi+1e-9;v+=step)out.push(Math.round(v/step)*step);
+  return out;
+}
+function fmtTick(v){
+  if(Math.abs(v)>=100)return String(Math.round(v));
+  if(Math.abs(v)>=10)return (Math.round(v*10)/10).toString();
+  return (Math.round(v*100)/100).toString();
+}
+function axes(g,w,h,dom,opts){
+  opts=opts||{};
+  var r=plotRect(w,h);
+  var xt=opts.xticks||opts.ticks||niceTicks(dom[0],dom[1],6).map(function(v){return [v,fmtTick(v)];});
+  var yt=opts.yticks||opts.ticks||niceTicks(dom[0],dom[1],6).map(function(v){return [v,fmtTick(v)];});
+  g.save();
+  g.strokeStyle=themeGrid();g.lineWidth=1;
+  xt.forEach(function(t){var px=r.x+(t[0]-dom[0])/(dom[1]-dom[0])*r.w;
+    g.beginPath();g.moveTo(px,r.y);g.lineTo(px,r.y+r.h);g.stroke();});
+  yt.forEach(function(t){var py=r.y+r.h-(t[0]-dom[0])/(dom[1]-dom[0])*r.h;
+    g.beginPath();g.moveTo(r.x,py);g.lineTo(r.x+r.w,py);g.stroke();});
+  g.strokeStyle=themeInk();g.globalAlpha=0.45;
+  g.strokeRect(r.x,r.y,r.w,r.h);g.globalAlpha=1;
+  g.fillStyle=themeInk();g.font="11px IBM Plex Mono,monospace";
+  g.textAlign="center";g.textBaseline="top";
+  xt.forEach(function(t){var px=r.x+(t[0]-dom[0])/(dom[1]-dom[0])*r.w;
+    g.fillText(t[1],Math.max(20,Math.min(w-20,px)),r.y+r.h+6);});
+  g.textAlign="right";g.textBaseline="middle";
+  yt.forEach(function(t){var py=r.y+r.h-(t[0]-dom[0])/(dom[1]-dom[0])*r.h;
+    g.fillText(t[1],r.x-7,Math.max(r.y,Math.min(r.y+r.h,py)));});
+  g.font="600 12.5px IBM Plex Mono,monospace";g.textAlign="center";g.textBaseline="alphabetic";
+  g.fillText(opts.xlab||"feature x₁ →",r.x+r.w/2,h-8);
+  g.save();g.translate(17,r.y+r.h/2);g.rotate(-Math.PI/2);
+  g.fillText(opts.ylab||"feature x₂ →",0,0);g.restore();
+  g.restore();
+  if(opts.legend)chartLegend(g,r.x,17,opts.legend,w-r.x-10);
+  return r;
+}
+function pxOf(x,y,w,h,dom){var r=plotRect(w,h);
+  return [r.x+(x-dom[0])/(dom[1]-dom[0])*r.w,
+          r.y+r.h-(y-dom[0])/(dom[1]-dom[0])*r.h];}
 function drawBoundary(g,w,h,scoreFn,dom,res){
-  res=res||56;var cw=w/res,ch=h/res;
+  res=res||56;var r=plotRect(w,h),cw=r.w/res,ch=r.h/res;
   for(var i=0;i<res;i++)for(var j=0;j<res;j++){
     var x=dom[0]+(i+0.5)/res*(dom[1]-dom[0]);
-    var y=dom[0]+(1-(j+0.5)/res)*(dom[1]-dom[0]);
+    var y=dom[1]-(j+0.5)/res*(dom[1]-dom[0]);
     var s=scoreFn([x,y]);
     g.fillStyle=s>=0.5?"rgba(251,113,133,"+(0.12+0.5*Math.abs(s-0.5)*2)+")"
                         :"rgba(79,216,232,"+(0.12+0.5*Math.abs(s-0.5)*2)+")";
-    g.fillRect(i*cw,j*ch,cw+1,ch+1);
+    g.fillRect(r.x+i*cw,r.y+j*ch,cw+1,ch+1);
   }
 }
 function drawPts(g,w,h,pts,dom,ring){
+  var r=plotRect(w,h);
+  g.save();g.beginPath();g.rect(r.x,r.y,r.w,r.h);g.clip();
   pts.forEach(function(p){var q=pxOf(p.x,p.y,w,h,dom);
     g.beginPath();g.arc(q[0],q[1],ring?5.5:4.5,0,Math.PI*2);
     if(ring){g.strokeStyle=p.label?"#fb7185":"#4fd8e8";g.lineWidth=2.4;g.stroke();}
     else{g.fillStyle=p.label?"#fb7185":"#4fd8e8";g.fill();g.strokeStyle="rgba(10,15,36,.55)";g.lineWidth=1;g.stroke();}
   });
+  g.restore();
 }
-function lineChart(g,w,h,series,xlab,ylab){
-  var pad={l:44,r:14,t:16,b:34};
+function lineChart(g,w,h,series,xlab,ylab,opts){
+  opts=opts||{};
+  var pad={l:66,r:18,t:48,b:50};
   var xs=[],ys=[];series.forEach(function(s){s.pts.forEach(function(p){xs.push(p[0]);ys.push(p[1]);});});
-  var xmin=Math.min.apply(null,xs),xmax=Math.max.apply(null,xs);
-  var ymin=Math.min(0,Math.min.apply(null,ys)),ymax=Math.max.apply(null,ys)*1.08||1;
+  var xmin=opts.xmin!==undefined?opts.xmin:Math.min.apply(null,xs);
+  var xmax=opts.xmax!==undefined?opts.xmax:Math.max.apply(null,xs);
+  var ymin=opts.ymin!==undefined?opts.ymin:Math.min(0,Math.min.apply(null,ys));
+  var ymax=opts.ymax!==undefined?opts.ymax:(Math.max.apply(null,ys)*1.08||1);
   if(xmax===xmin)xmax=xmin+1;if(ymax===ymin)ymax=ymin+1;
-  g.strokeStyle=themeGrid();g.fillStyle=themeInk();g.font="11px IBM Plex Mono,monospace";
-  for(var i=0;i<=4;i++){var yv=ymin+(ymax-ymin)*i/4,py=h-pad.b-(h-pad.t-pad.b)*i/4;
-    g.beginPath();g.moveTo(pad.l,py);g.lineTo(w-pad.r,py);g.stroke();
-    g.fillText(yv.toFixed(2),4,py+4);}
-  g.fillText(xlab||"",w/2-30,h-8);
-  if(ylab){g.save();g.translate(13,h/2);g.rotate(-Math.PI/2);g.textAlign="center";g.fillText(ylab,0,0);g.restore();}
+  var pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;
+  function X(v){return pad.l+(v-xmin)/(xmax-xmin)*pw;}
+  function Y(v){return pad.t+ph-(v-ymin)/(ymax-ymin)*ph;}
+  g.save();
+  g.strokeStyle=themeGrid();g.fillStyle=themeInk();g.font="11px IBM Plex Mono,monospace";g.lineWidth=1;
+  var yt=opts.yticks||niceTicks(ymin,ymax,5);
+  yt.forEach(function(v){if(v<ymin-1e-9||v>ymax+1e-9)return;var py=Y(v);
+    g.beginPath();g.moveTo(pad.l,py);g.lineTo(pad.l+pw,py);g.stroke();
+    g.textAlign="right";g.textBaseline="middle";g.fillText(fmtTick(v),pad.l-7,py);});
+  var xt=opts.xticks||niceTicks(xmin,xmax,5);
+  xt.forEach(function(v){if(v<xmin-1e-9||v>xmax+1e-9)return;var px=X(v);
+    g.beginPath();g.moveTo(px,pad.t);g.lineTo(px,pad.t+ph);g.stroke();
+    g.textAlign="center";g.textBaseline="top";
+    var lab=opts.xtickLabels&&opts.xtickLabels[v]!==undefined?opts.xtickLabels[v]:fmtTick(v);
+    g.fillText(lab,Math.max(24,Math.min(w-24,px)),pad.t+ph+6);});
+  g.strokeStyle=themeInk();g.globalAlpha=0.45;g.strokeRect(pad.l,pad.t,pw,ph);g.globalAlpha=1;
+  g.fillStyle=themeInk();g.font="600 12.5px IBM Plex Mono,monospace";
+  g.textAlign="center";g.textBaseline="alphabetic";
+  g.fillText(xlab||"",pad.l+pw/2,h-8);
+  if(ylab){g.save();g.translate(17,pad.t+ph/2);g.rotate(-Math.PI/2);
+    g.fillText(ylab,0,0);g.restore();}
+  g.beginPath();g.rect(pad.l,pad.t,pw,ph);g.clip();
   series.forEach(function(s){
     g.strokeStyle=s.color;g.lineWidth=2.6;g.beginPath();
     s.pts.forEach(function(p,i){
-      var px=pad.l+(p[0]-xmin)/(xmax-xmin)*(w-pad.l-pad.r);
-      var py=h-pad.b-(p[1]-ymin)/(ymax-ymin)*(h-pad.t-pad.b);
-      if(i===0)g.moveTo(px,py);else g.lineTo(px,py);
+      if(i===0)g.moveTo(X(p[0]),Y(p[1]));else g.lineTo(X(p[0]),Y(p[1]));
     });g.stroke();
     if(s.dots)s.pts.forEach(function(p){
-      var px=pad.l+(p[0]-xmin)/(xmax-xmin)*(w-pad.l-pad.r);
-      var py=h-pad.b-(p[1]-ymin)/(ymax-ymin)*(h-pad.t-pad.b);
-      g.fillStyle=s.color;g.beginPath();g.arc(px,py,3.6,0,Math.PI*2);g.fill();});
+      g.fillStyle=s.color;g.beginPath();g.arc(X(p[0]),Y(p[1]),3.8,0,Math.PI*2);g.fill();
+      g.strokeStyle="rgba(10,15,36,.55)";g.lineWidth=1;g.stroke();});
   });
-  var lx=pad.l+8;g.font="12px Public Sans,sans-serif";
-  series.forEach(function(s){if(!s.label)return;g.fillStyle=s.color;g.fillRect(lx,pad.t-2,16,4);
-    g.fillStyle=themeInk();g.fillText(s.label,lx+21,pad.t+3);lx+=21+g.measureText(s.label).width+22;});
+  g.restore();
+  chartLegend(g,pad.l,17,series.filter(function(s){return s.label;}).map(function(s){
+    return {color:s.color,label:s.label,line:!s.dots};}),w-pad.l-10);
 }
 function pct1(v){return (v*100).toFixed(1)+"%";}
 
@@ -3428,7 +3518,7 @@ T(13,"svm","Support Vector Machines","algorithms","marge","svm","Advanced",28,
  "In the lab, support vectors glow: remove a non-support crate and the border does not move; remove a support vector and it does.",
  "Large γ memorises islands around points; small C underfits; unscaled features distort the kernel; scores are uncalibrated.",
  "Judge by CV-tuned C/γ and held-out accuracy/AUC; calibrate probabilities separately if needed.",
- "from sklearn.svm import SVC\nclf = SVC(C=2.5, gamma=0.35).fit(X_train, y_train)  # RBF default",
+ "from sklearn.svm import SVC\nclf = SVC(C=2.5, gamma=0.25).fit(X_train, y_train)  # same C, gamma as the live lab",
  [Q("Support vectors are…",["All training points","The points defining the margin border","Test points"],1,"Only border points determine the solution."),
   Q("The RBF kernel lets SVM…",["Skip scaling","Separate curved classes with a straight border in lifted space","Avoid hyperparameters"],1,"Kernel trick: implicit high-dimensional lift.")]),
 T(14,"decision-trees","Decision Trees","algorithms","sylva","tree","Intermediate",24,
@@ -3531,7 +3621,7 @@ Lab.prototype.slider=function(id,label,min,max,step,val,fmt){
   var inp=d.querySelector("input"),out=d.querySelector("output");
   function show(){out.textContent=fmt?fmt(+inp.value):inp.value;}
   show();
-  inp.addEventListener("input",function(){self.state[id]=+inp.value;show();self.draw&&self.draw();});
+  inp.addEventListener("input",function(){self.state[id]=+inp.value;show();safeLabDraw(self);});
   this.controlsEl.appendChild(d);return inp;
 };
 Lab.prototype.select=function(id,label,opts,val){
@@ -3539,7 +3629,7 @@ Lab.prototype.select=function(id,label,opts,val){
   var d=document.createElement("div");d.className="ctl";
   d.innerHTML='<span class="cap">'+esc(label)+'</span><select id="lc-'+id+'" aria-label="'+esc(label)+'">'+
     opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===val?" selected":"")+'>'+esc(o[1])+"</option>";}).join("")+"</select>";
-  d.querySelector("select").addEventListener("change",function(e){self.state[id]=e.target.value;self.draw&&self.draw();});
+  d.querySelector("select").addEventListener("change",function(e){self.state[id]=e.target.value;safeLabDraw(self);});
   this.controlsEl.appendChild(d);
 };
 Lab.prototype.button=function(label,fn,gold){
@@ -3547,6 +3637,11 @@ Lab.prototype.button=function(label,fn,gold){
   b.addEventListener("click",fn);this.btnsEl.appendChild(b);return b;
 };
 Lab.prototype.say=function(html){this.readout.innerHTML=html;};
+function safeLabDraw(lab){
+  if(!lab||!lab.draw)return;
+  try{lab.draw();}
+  catch(err){if(lab.say)lab.say("⚠ This lab hit a drawing error — change a control or reload the page. ("+esc(String(err&&err.message||err))+")");}
+}
 Lab.prototype.ctx=function(){return fitLab(this.canvas);};
 var DOM=[-3.4,3.4];
 function boundaryLab(lab,makeModel,extra){
@@ -3605,10 +3700,10 @@ grad:function(lab){
       if(i!==0&&i!==path.length-1&&i%5!==0)return;
       var q=pxOf(clamp(p[0],-3.4,3.4),clamp(p[1],-3.4,3.4),c.w,c.h,DOM);
       g.fillStyle="#e8b34b";g.beginPath();g.arc(q[0],q[1],3.6,0,Math.PI*2);g.fill();
-      g.fillStyle=themeInk();g.fillText(String(i),q[0]+7,q[1]-6);});
+      g.fillStyle=themeInk();g.fillText(String(i),Math.min(q[0]+7,c.w-26),Math.max(58,q[1]-6));});
     var q=pxOf(clamp(pos.x,-3.4,3.4),clamp(pos.y,-3.4,3.4),c.w,c.h,DOM);
     g.fillStyle="#e8b34b";g.beginPath();g.arc(q[0],q[1],8,0,Math.PI*2);g.fill();
-    g.fillStyle=themeInk();g.font="600 13px IBM Plex Mono,monospace";g.fillText("θ (step "+steps+")",q[0]+12,q[1]+4);
+    g.fillStyle=themeInk();g.font="600 13px IBM Plex Mono,monospace";g.textAlign=q[0]>c.w-150?"right":"left";g.fillText("θ (step "+steps+")",q[0]>c.w-150?q[0]-14:q[0]+12,Math.max(62,Math.min(c.h-56,q[1]+4)));g.textAlign="left";
     var diverged=f(pos.x,pos.y)>f(2.6,1.8);
     lab.say("θ = ("+pos.x.toFixed(3)+", "+pos.y.toFixed(3)+") · loss f = <b>"+f(pos.x,pos.y).toFixed(4)+"</b> · steps "+steps+
       (diverged?" · <b>DIVERGING</b> — η too large for the steep y-direction (stability needs η &lt; 1/3).":
@@ -3772,7 +3867,7 @@ validation:function(lab){
     lineChart(c.g,c.w,c.h,[
       {label:"Train accuracy",color:"#4fd8e8",dots:true,pts:[[0,tr.acc],[1,tr.acc]]},
       {label:"Test accuracy",color:"#fb7185",dots:true,pts:[[0,te.acc],[1,te.acc]]}],
-      "same model, two lanes","accuracy",{xticks:[0,1],xtickLabels:{0:"train lane",1:"sealed test lane"}});
+      "same model, two lanes","accuracy",{xticks:[0,1],xtickLabels:{0:"train lane",1:"sealed test lane"},ymin:0,ymax:1,xmin:-0.15,xmax:1.15});
     var gap=tr.acc-te.acc;
     lab.say("Train <b>"+pct1(tr.acc)+"</b> · test <b>"+pct1(te.acc)+"</b> · signed gap "+(gap>=0?"+":"−")+pct1(Math.abs(gap))+" (train − test)"+
       (lab.state.leak==="on"?" · <b>LEAKAGE:</b> test crates were in the neighbour store — score inflated, VALID rejects. 🚨":
@@ -3793,7 +3888,7 @@ knn:function(lab){
     else applyNoise();
     var c=lab.ctx(),dom=[XMIN,XMAX];
     /* boundary from the canonical predict() over the canonical domain */
-    var r=plotRect(c.w,c.h),res=56,cw=r.s/res,ch=r.s/res;
+    var r=plotRect(c.w,c.h),res=56,cw=r.w/res,ch=r.h/res;
     for(var i=0;i<res;i++)for(var j=0;j<res;j++){
       var x=XMIN+(i+0.5)/res*(XMAX-XMIN);
       var y=XMIN+(1-(j+0.5)/res)*(XMAX-XMIN); /* same square domain as pxOf */
@@ -3820,9 +3915,12 @@ knn:function(lab){
     c.g.beginPath();c.g.arc(pp[0],pp[1],10,0,Math.PI*2);
     c.g.fillStyle="#e8b34b";c.g.fill();c.g.strokeStyle="#241a05";c.g.lineWidth=2.2;c.g.stroke();
     var tr=accuracy(knn.train),te=accuracy(knn.test),gap=tr-te;
-    lab.say("<b>KIRA · k-NN (canonical lab)</b> · train "+pct1(tr)+" · sealed test <b>"+pct1(te)+"</b>"+
+    lab.say("<b>KIRA · k-NN (canonical lab)</b> · test <b>"+pct1(te)+"</b> · train "+pct1(tr)+
+      " · probe "+(pred.cls===0?"Class A":"Class B")+" · P(B) = "+pred.probB.toFixed(2)+
+      " · vote "+pred.votes[pred.cls]+" of "+knn.k+" (A:"+pred.votes[0]+" · B:"+pred.votes[1]+")"+
       " · signed gap "+(gap>=0?"+":"−")+pct1(Math.abs(gap))+" (train − test)"+
       " · 180 seeded crates (seed "+knn.seed+"), 126 train / 54 test, k="+knn.k+", noise "+knn.noise.toFixed(2)+
+      ", "+(knn.shape==="moons"?"two moons":"two blobs")+
       " — identical settings and metrics to the home workshop."+
       (knn.k===1?" k=1: KIRA copies her single nearest neighbour — noisy!":
        knn.k>=21?" Large k: smooth vote, structure steamrollered.":""));
@@ -3973,7 +4071,7 @@ pca:function(lab){
     var pc1ang=Math.atan2(l1-cxx,cxy);
     var th=lab.state.angle*Math.PI/180,u=[Math.cos(th),Math.sin(th)];
     var captured=(u[0]*u[0]*cxx+2*u[0]*u[1]*cxy+u[1]*u[1]*cyy)/tr;
-    var c=lab.ctx();axes(c.g,c.w,c.h,DOM,{legend:[
+    var c=lab.ctx();axes(c.g,c.w,c.h,DOM,{xlab:"x₁ (raw units) →",ylab:"x₂ (raw units) →",legend:[
       {color:"#7dd3fc",label:"crates"},{color:"#e8b34b",label:"PC1",line:true},
       {color:"#fb7185",label:"PC2",line:true},{color:"#4ade80",label:"your axis",line:true}]});
     pts.forEach(function(p){var t=(p[0]-mx)*u[0]+(p[1]-my)*u[1];
@@ -3985,11 +4083,16 @@ pca:function(lab){
     function arrow(ang,len,color,label,dy){
       var a=pxOf(mx,my,c.w,c.h,DOM),b=pxOf(mx+Math.cos(ang)*len,my+Math.sin(ang)*len,c.w,c.h,DOM);
       c.g.strokeStyle=color;c.g.lineWidth=3.4;c.g.beginPath();c.g.moveTo(a[0],a[1]);c.g.lineTo(b[0],b[1]);c.g.stroke();
-      c.g.fillStyle=color;c.g.font="700 13px IBM Plex Mono,monospace";
-      c.g.fillText(label,b[0]+8,b[1]+(dy||0));}
+      c.g.font="700 13px IBM Plex Mono,monospace";
+      var tw=c.g.measureText(label).width;
+      var lx=Math.max(58,Math.min(c.w-tw-10,b[0]+8));
+      var ly=Math.max(64,Math.min(c.h-58,b[1]+(dy||0)));
+      c.g.fillStyle=document.documentElement.getAttribute("data-theme")==="light"?"rgba(253,246,227,.88)":"rgba(13,20,51,.88)";
+      c.g.fillRect(lx-4,ly-13,tw+8,18);
+      c.g.fillStyle=color;c.g.fillText(label,lx,ly);}
     arrow(pc1ang,2.3,"#e8b34b","PC1",-8);
     arrow(pc1ang+Math.PI/2,1.15,"#fb7185","PC2",4);
-    arrow(th,2.0,"#4ade80","your axis",16);
+    arrow(th,2.0,"#4ade80","your axis",24);
     var rSample=cxy/Math.sqrt(cxx*cyy);
     lab.say("Unstandardised covariance (feature sds ≈ "+Math.sqrt(cxx).toFixed(2)+" vs "+Math.sqrt(cyy).toFixed(2)+
       ", so λ carry raw units): λ₁="+l1.toFixed(2)+" · λ₂="+l2.toFixed(2)+" · PC1 explains <b>"+pct1(l1/tr)+"</b>"+
@@ -4385,14 +4488,15 @@ function renderTopic(id){
   });
   var lab=new Lab(document.getElementById("topicLab"));
   LABS[t.lab](lab);
-  window.__redrawTopic=function(){lab.draw&&lab.draw();};
-  requestAnimationFrame(function(){lab.draw&&lab.draw();});
+  window.__redrawTopic=function(){safeLabDraw(lab);};
+  requestAnimationFrame(function(){safeLabDraw(lab);});
   document.title="Eigenarium — Topic "+t.n+": "+t.title;
 }
 /* ================= instruments ================= */
 var instrumentsReady=false;
 function initInstruments(){
-  if(instrumentsReady)return;instrumentsReady=true;
+  if(instrumentsReady){if(window.__redrawInstruments)window.__redrawInstruments();return;}
+  instrumentsReady=true;
   document.getElementById("instrumentGrid").innerHTML=TOPICS.map(topicCard).join("");
   /* eigen instrument */
   var eroot=document.getElementById("eigenCanvas").parentElement;
@@ -4406,10 +4510,10 @@ function initInstruments(){
   elab.slider("d","d (A₂₂)",-2,2,0.05,0.9,function(v){return v.toFixed(2);});
   elab.draw=function(){
     var a=elab.state.a,b=elab.state.b,c2=elab.state.c,d=elab.state.d;
-    var cv=elab.ctx(),g=cv.g;axes(g,cv.w,cv.h,DOM,{legend:[
+    var cv=elab.ctx(),g=cv.g;axes(g,cv.w,cv.h,DOM,{xlab:"x₁ →",ylab:"x₂ →",legend:[
       {color:"#a78bfa",label:"transformed grid",line:true},
-      {color:"#e8b34b",label:"λ₁: dashed v → solid A·v",line:true},
-      {color:"#fb7185",label:"λ₂: dashed v → solid A·v",line:true}]});
+      {color:"#e8b34b",label:"λ₁ v→A·v",line:true},
+      {color:"#fb7185",label:"λ₂ v→A·v",line:true}]});
     g.strokeStyle="rgba(167,139,250,.5)";g.lineWidth=1.4;
     for(var i=-3;i<=3;i++){
       [[i,-3,i,3],[-3,i,3,i]].forEach(function(seg){
@@ -4457,7 +4561,6 @@ function initInstruments(){
       elab.say("Eigenvalues are <b>complex</b> ("+(tr/2).toFixed(2)+" ± "+Math.sqrt(-disc).toFixed(2)+"i): A rotates <b>and scales</b> every direction — a spiral, not a pure rotation — so no real eigenvector survives.");
     }
   };
-  elab.draw();
   /* gradient bowl + distribution reuse lab renderers in mini roots */
   function miniLab(canvasId,controlsId,readoutId){
     return {state:{},controlsEl:document.getElementById(controlsId),
@@ -4473,7 +4576,6 @@ function initInstruments(){
   var gbtns=glab.btnsEl.querySelectorAll("button");
   /* LABS.grad appended its own buttons after the static ones; hide static trio */
   [0,1,2].forEach(function(i){if(gbtns[i])gbtns[i].style.display="none";});
-  glab.draw();
   var dlab=miniLab("distCanvas","distControls","distReadout");
   dlab.slider("mu","Mean μ",-2,2,0.05,0.4,function(v){return v.toFixed(2);});
   dlab.slider("sigma","Std dev σ",0.2,2,0.05,0.9,function(v){return v.toFixed(2);});
@@ -4484,7 +4586,7 @@ function initInstruments(){
     var bins=new Array(28).fill(0);
     vals.forEach(function(v){var bi=Math.floor((v+3.4)/6.8*28);if(bi>=0&&bi<28)bins[bi]++;});
     var c=dlab.ctx(),g=c.g,mx=Math.max.apply(null,bins);
-    var padL=54,padR=16,padT=36,padB=42,pw=c.w-padL-padR,ph=c.h-padT-padB;
+    var padL=54,padR=16,padT=60,padB=42,pw=c.w-padL-padR,ph=c.h-padT-padB;
     g.strokeStyle=themeGrid();g.fillStyle=themeInk();g.font="11px IBM Plex Mono,monospace";
     [0,0.25,0.5,0.75,1].forEach(function(f){
       var y=padT+ph-f*ph;
@@ -4499,8 +4601,8 @@ function initInstruments(){
     g.fillText("value x →",padL+pw/2,c.h-7);
     g.save();g.translate(14,padT+ph/2);g.rotate(-Math.PI/2);
     g.fillText("count per bin →",0,0);g.restore();
-    chartLegend(g,padL,20,[{color:"#4fd8e8",label:"sample histogram"},
-      {color:"#e8b34b",label:"normal density N(μ,σ²), scaled to peak",line:true}]);
+    chartLegend(g,padL,18,[{color:"#4fd8e8",label:"sample histogram"},
+      {color:"#e8b34b",label:"normal density N(μ,σ²)",line:true}],c.w-padL-10);
     bins.forEach(function(v,i){
       var bw=pw/28,bh=v/mx*ph;
       g.fillStyle="rgba(79,216,232,.75)";g.fillRect(padL+i*bw+1,padT+ph-bh,bw-2,bh);});
@@ -4513,8 +4615,8 @@ function initInstruments(){
     g.stroke();g.textAlign="left";
     dlab.say("Sample mean <b>"+mean(vals).toFixed(3)+"</b> (μ="+dlab.state.mu.toFixed(2)+") · sample sd <b>"+sd(vals).toFixed(3)+"</b> (σ="+dlab.state.sigma.toFixed(2)+") · n="+dlab.state.n+" — larger n, closer settlement (law of large numbers).");
   };
-  dlab.draw();
-  window.__redrawInstruments=function(){elab.draw();glab.draw();dlab.draw();};
+  window.__redrawInstruments=function(){safeLabDraw(elab);safeLabDraw(glab);safeLabDraw(dlab);};
+  window.__redrawInstruments();
 }
 /* ================= search palette ================= */
 var searchItems=[];
@@ -4556,7 +4658,10 @@ function openSearch(){
       if(e.key==="Escape"){e.preventDefault();e.stopPropagation();searchDlg.close();}
     });
   }
-  buildSearch();renderSearch("");
+  buildSearch();
+  var _inp=searchDlg.querySelector("#paletteIn");
+  if(_inp)_inp.value="";
+  renderSearch("");
   if(typeof searchDlg.showModal==="function"){if(!searchDlg.open)searchDlg.showModal();}
   else searchDlg.setAttribute("open","");
   setTimeout(function(){searchDlg.querySelector("#paletteIn").focus();},30);
@@ -4735,7 +4840,8 @@ function drawValidation(){
   lineChart(c.g,c.w,c.h,[
     {label:"ROC",color:"#4fd8e8",pts:roc},
     {label:"Chance",color:"#8b91b3",pts:[[0,0],[1,1]]},
-    {label:"PR curve",color:"#fb7185",pts:pr}],"FPR / Recall","TPR / Precision");
+    {label:"PR curve",color:"#fb7185",pts:pr}],"FPR / Recall →","TPR / Precision →",
+    {xmin:0,xmax:1,ymin:0,ymax:1,xticks:[0,0.25,0.5,0.75,1],yticks:[0,0.25,0.5,0.75,1]});
   var m=evalModel(model,arena.test,lab.state.thr);
   document.getElementById("rocReadout").innerHTML="<b>"+esc(model.name)+"</b> ROC-AUC <b>"+m.auc.toFixed(3)+
     "</b> · at threshold "+lab.state.thr.toFixed(2)+": precision "+pct1(m.prec)+", recall "+pct1(m.rec)+".";
@@ -4754,7 +4860,8 @@ function drawValidation(){
   var c2=fitLab(document.getElementById("learnCanvas"));
   lineChart(c2.g,c2.w,c2.h,[
     {label:"Train",color:"#4fd8e8",dots:true,pts:trPts},
-    {label:"Test",color:"#fb7185",dots:true,pts:tePts}],"training crates","accuracy");
+    {label:"Test",color:"#fb7185",dots:true,pts:tePts}],"training crates →","accuracy →",
+    {ymin:0,ymax:1,yticks:[0,0.25,0.5,0.75,1]});
   var lastGap=trPts[trPts.length-1][1]-tePts[tePts.length-1][1];
   document.getElementById("learnReadout").innerHTML="Final signed gap <b>"+(lastGap>=0?"+":"−")+pct1(Math.abs(lastGap))+" (train − test)</b> — "+
     (lastGap>0.1?"curves apart: more data or regularisation would help (variance).":
@@ -4782,7 +4889,7 @@ function drawValidation(){
     var flag=gap>0.15?'<span style="color:var(--red);font-weight:800">🚨 overfit</span>':
       gap>0.08?'<span style="color:var(--gold);font-weight:800">⚠ watch</span>':
       '<span style="color:var(--green);font-weight:800">✓ healthy</span>';
-    return '<div class="bar-row" style="grid-template-columns:1fr auto auto"><span>'+esc(mm.name)+
+    return '<div class="gap-row"><span class="gap-name">'+esc(mm.name)+
       '</span><span>signed gap '+(gap>=0?"+":"−")+pct1(Math.abs(gap))+'</span>'+flag+'</div>';
   }).join("");
 }
@@ -4937,7 +5044,8 @@ function profileCSV(){
   out.innerHTML=html;
 }
 function initData(){
-  if(dataReady)return;dataReady=true;
+  if(dataReady){if(window.__redrawPrep)window.__redrawPrep();return;}
+  dataReady=true;
   var csvTimer=null;
   document.getElementById("csvIn").addEventListener("input",function(){
     clearTimeout(csvTimer);csvTimer=setTimeout(profileCSV,350);});
@@ -4983,13 +5091,13 @@ function initData(){
       return o;});
     var c=lab.ctx(),g=c.g;
     /* two labelled panels: BEFORE (raw, gaps shown) | AFTER (imputed + scaled) */
-    var padL=44,padR=12,padT=38,padB=42,gapW=26;
-    var pw=(c.w-padL-padR-gapW)/2,ph=c.h-padT-padB-24;
+    var padL=44,padR=12,padT=68,padB=58,gapW=26;
+    var pw=(c.w-padL-padR-gapW)/2,ph=c.h-padT-padB;
     var side=Math.min(pw,ph);
     function panel(ox,title,sub){
       g.strokeStyle=themeGrid();g.strokeRect(ox,padT,side,side);
-      g.fillStyle=themeInk();g.font="700 13px Public Sans,sans-serif";g.textAlign="center";
-      g.fillText(title,ox+side/2,20);
+      g.fillStyle=themeInk();g.font="700 "+(side<180?11.5:13)+"px Public Sans,sans-serif";g.textAlign="center";
+      g.fillText(title,ox+side/2,22);
       g.font="11px IBM Plex Mono,monospace";g.fillText(sub,ox+side/2,padT+side+17);
       g.textAlign="right";
       [-3,0,3].forEach(function(v){
@@ -5002,13 +5110,14 @@ function initData(){
       g.textAlign="left";
       return function(x,y){return [ox+(x+3.4)/6.8*side,padT+side-(y+3.4)/6.8*side];};
     }
-    var mapB=panel(padL,"BEFORE — raw crates","x₁ raw units →");
-    var mapA=panel(padL+side+gapW,"AFTER — imputed + "+lab.state.scale+" scaled","x₁ scaled →");
+    var mapB=panel(padL,"BEFORE — raw","x₁ raw units →");
+    var mapA=panel(padL+side+gapW,"AFTER — imputed+scaled","x₁ "+lab.state.scale+"-scaled →");
     g.save();g.translate(13,padT+side/2);g.rotate(-Math.PI/2);
     g.fillStyle=themeInk();g.font="600 12px IBM Plex Mono,monospace";g.textAlign="center";
     g.fillText("x₂ →",0,0);g.restore();g.textAlign="left";
-    chartLegend(g,padL+side+gapW,20,[{color:"#4fd8e8",label:"A train"},
-      {color:"#fb7185",label:"B train"},{color:"#4fd8e8",label:"test ring",ring:true}]);
+    chartLegend(g,padL,44,[{color:"#4fd8e8",label:"Class A train"},
+      {color:"#fb7185",label:"Class B train"},{color:"#4fd8e8",label:"test (ring)",ring:true},
+      {color:"#f87171",label:"✕ missing"}],c.w-padL-10);
     withMiss.forEach(function(p,i){
       if(p.x===null||p.y===null){
         var q=mapB(clamp(p.x===null?0:p.x,-3.4,3.4),clamp(p.y===null?0:p.y,-3.4,3.4));
@@ -5039,8 +5148,10 @@ function initData(){
       var vals=withMiss.map(function(p){return p[key];}).filter(function(v){return v!==null;}).sort(function(a,b){return a-b;});
       return lab.state.impute==="mean"?mean(vals):vals[Math.floor(vals.length/2)];
     }
-    var consistency=" Same crates as Topic 6: its all-120 "+lab.state.impute+" x-fill is "+allFill("x").toFixed(2)+
-      "; here the fill is "+fx.toFixed(2)+" because it is fitted on the 84 train crates only — that difference is the leakage lesson, not a discrepancy.";
+    var consistency=" Same 120 crates and missing pattern as Topic 6: the Topic 6 "+lab.state.impute+
+      " fill over all 120 crates is x = "+allFill("x").toFixed(2)+", y = "+allFill("y").toFixed(2)+
+      " (identical there and here). This panel instead fits its fill on the 84 train crates only (x = "+fx.toFixed(2)+
+      ", y = "+fy.toFixed(2)+") — fitting on all 120 would leak the test lane, which is exactly the lesson.";
     if(lab.state.fit==="full"){
       out.innerHTML='<div class="alert-box" role="alert">🚨 <b>Red AGV on the leakage shortcut!</b> Imputation and scaler statistics (mean x='+
         stats.x.mu.toFixed(3)+') were computed including the 36 sealed test crates. Every downstream score is now suspect — JUDGE VALID stamps REJECTED. Switch back to train-only.'+consistency+'</div>';
@@ -5049,8 +5160,8 @@ function initData(){
         ', y-fill '+fy.toFixed(2)+') and '+lab.state.scale+' scaling fitted on the 84 train crates only, then applied to the 36 sealed test rings.'+consistency+'</div>';
     }
   };
-  lab.draw();
-  window.__redrawPrep=function(){lab.draw();};
+  window.__redrawPrep=function(){safeLabDraw(lab);};
+  window.__redrawPrep();
   /* HTML extractor */
   document.getElementById("htmlRun").addEventListener("click",function(){
     var html=document.getElementById("htmlIn").value;
@@ -5253,7 +5364,7 @@ function drawProject(){
   lineChart(c.g,c.w,c.h,[{label:"Total cost",color:"#e8b34b",pts:curve},
     {label:"Your threshold",color:"#fb7185",dots:true,pts:[[lab.state.thr,cost]]},
     {label:"Cheapest threshold",color:"#4ade80",dots:true,pts:[best]}],
-    "decision threshold →","total cost (PKR thousands) →");
+    "decision threshold →","total cost (PKR thousands) →",{xticks:[0.1,0.3,0.5,0.7,0.9]});
   lab.say("<b>"+esc(project.models[lab.state.model].name)+"</b> @ threshold "+lab.state.thr.toFixed(2)+
     ": precision "+pct1(m.prec)+" · recall "+pct1(m.rec)+" · missed stockouts "+m.fn+" · false alarms "+m.fp+
     " · total cost <b>PKR "+Math.round(cost).toLocaleString()+" thousand</b> (cheapest ≈ threshold "+best[0].toFixed(2)+" → PKR "+Math.round(best[1]).toLocaleString()+" thousand). Costs use all 1,200 test records. Synthetic teaching data.");
@@ -5283,9 +5394,10 @@ function drawWarehouse(){
     g.beginPath();
     if(g.roundRect)g.roundRect(x+3,y+3,cw-6,ch-6,7);else g.rect(x+3,y+3,cw-6,ch-6);
     g.fill();
-    g.fillStyle="#0a0f24";g.font="700 11px IBM Plex Mono,monospace";g.textAlign="center";
-    g.fillText(cw<46?String(r.sku):"SKU-"+r.sku,x+cw/2,y+ch/2+1);
-    g.font="10px IBM Plex Mono,monospace";g.fillText(pct1(risk),x+cw/2,y+ch/2+14);
+    g.fillStyle="#0a0f24";g.font="700 11px IBM Plex Mono,monospace";g.textAlign="left";
+    g.fillText(cw<52?String(r.sku):"SKU-"+r.sku,x+(cw<52?4:7),y+16);
+    g.font=(cw<52?"8.5px":"10px")+" IBM Plex Mono,monospace";
+    g.fillText(cw<52?Math.round(risk*100)+"%":pct1(risk),x+(cw<52?4:7),y+32);
     g.textAlign="left";
     if(risk>=lab.state.thr)flagged.push({x:x,y:y,sku:r.sku,risk:risk});
   });
@@ -5293,15 +5405,19 @@ function drawWarehouse(){
      threshold and on no other cell. Badges pulse so dispatch reads as live. */
   var pulse=0.5+0.5*Math.sin(project.agvT*22);
   flagged.forEach(function(f){
-    var bw=Math.min(34,cw-8),bh=15;
-    var bx=f.x+cw-bw-4,by=f.y+4;
+    g.strokeStyle="#e8b34b";g.lineWidth=3;
+    g.beginPath();
+    if(g.roundRect)g.roundRect(f.x+3,f.y+3,cw-6,ch-6,7);else g.rect(f.x+3,f.y+3,cw-6,ch-6);
+    g.stroke();
+    var bw=cw<52?18:Math.min(34,cw-8),bh=15;
+    var bx=f.x+cw-bw-4,by=f.y+ch-19;
     g.fillStyle="#e8b34b";g.strokeStyle="#0a0f24";g.lineWidth=1.6;
     g.beginPath();if(g.roundRect)g.roundRect(bx,by,bw,bh,5);else g.rect(bx,by,bw,bh);
     g.fill();g.stroke();
     g.fillStyle="rgba(36,26,5,"+(0.55+0.45*pulse)+")";
     g.beginPath();g.arc(bx+8,by+bh/2,3,0,Math.PI*2);g.fill();
     g.fillStyle="#241a05";g.font="700 9.5px IBM Plex Mono,monospace";g.textAlign="center";
-    g.fillText("AGV",bx+bw/2+4,by+bh/2+3.5);g.textAlign="left";
+    g.fillText(cw<52?"➤":"AGV",bx+bw/2+(cw<52?0:4),by+bh/2+3.5);g.textAlign="left";
   });
   document.getElementById("warehouseReadout").innerHTML=
     "<b>"+flagged.length+" of 100 SKUs</b> at/above threshold "+lab.state.thr.toFixed(2)+
@@ -5372,49 +5488,80 @@ function showView(name){
     if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   });
 }
+function scrollTopNow(){
+  var de=document.documentElement,prev=de.style.scrollBehavior;
+  de.style.scrollBehavior="auto";
+  try{window.scrollTo({top:0,left:0,behavior:"instant"});}
+  catch(err){window.scrollTo(0,0);}
+  requestAnimationFrame(function(){de.style.scrollBehavior=prev;});
+}
+function redrawVisible(){
+  try{
+    if(!document.getElementById("topicView").classList.contains("view-hidden")&&window.__redrawTopic)window.__redrawTopic();
+    else if(!document.getElementById("instrumentsView").classList.contains("view-hidden")&&window.__redrawInstruments)window.__redrawInstruments();
+    else if(arena.ready&&!document.getElementById("arenaView").classList.contains("view-hidden"))drawArena();
+    else if(dataReady&&!document.getElementById("dataView").classList.contains("view-hidden")&&window.__redrawPrep)window.__redrawPrep();
+    else if(project.ready&&!document.getElementById("projectView").classList.contains("view-hidden"))drawProject();
+    else if(!document.getElementById("heroWrap").classList.contains("view-hidden"))drawKnn();
+  }catch(err){/* a lab error must never break navigation */}
+}
+var _redrawTimer=null;
+window.addEventListener("resize",function(){
+  clearTimeout(_redrawTimer);
+  _redrawTimer=setTimeout(redrawVisible,140);
+});
 function route(){
   var hash=location.hash||"#/";
   var legacy={"#atlas":"atlas","#family":"family","#workshop":"workshop","#pipeline":"pipeline"};
   if(legacy[hash]){
     showView("home");document.title="Eigenarium — The Robot Commonwealth";
     setTimeout(function(){var el=document.getElementById(legacy[hash]);
-      if(el)el.scrollIntoView({behavior:reduced?"auto":"smooth"});},30);
+      if(el)el.scrollIntoView({behavior:reduced?"auto":"smooth"});
+      redrawVisible();},30);
     return;
   }
-  if(hash==="#evidence"){showView("evidence");initEvidence();window.scrollTo(0,0);return;}
+  if(hash==="#evidence"){
+    showView("evidence");
+    try{initEvidence();}catch(err){}
+    document.title="Eigenarium — Evidence";
+    scrollTopNow();
+    requestAnimationFrame(redrawVisible);
+    return;
+  }
   var m=hash.match(/^#\/topic\/([\w-]+)/);
-  if(m){showView("topic");renderTopic(m[1]);window.scrollTo(0,0);return;}
+  if(m){
+    showView("topic");
+    try{renderTopic(m[1]);}catch(err){}
+    scrollTopNow();
+    requestAnimationFrame(redrawVisible);
+    return;
+  }
   var door=hash.replace("#/","").split("/")[0]||"home";
   if(!VIEWS[door])door="home";
   showView(door);
-  if(door==="atlas"){renderAtlas(document.getElementById("atlasSearch").value);refreshContinue();}
-  if(door==="instruments")initInstruments();
-  if(door==="arena")initArena();
-  if(door==="data")initData();
-  if(door==="project")initProject();
-  if(door==="evidence")initEvidence();
-  if(door==="home"){refreshContinue();
-    var kr=document.getElementById("kRange"),nr=document.getElementById("noiseRange");
-    if(kr){kr.value=knn.k;document.getElementById("kOut").textContent="k = "+knn.k;}
-    if(nr){nr.value=knn.noise;document.getElementById("noiseOut").textContent=knn.noise.toFixed(2);}
-    document.getElementById("shapeMoons").setAttribute("aria-pressed",String(knn.shape==="moons"));
-    document.getElementById("shapeBlobs").setAttribute("aria-pressed",String(knn.shape==="blobs"));
-    setTimeout(function(){drawKnn();},30);}
+  try{
+    if(door==="atlas"){renderAtlas(document.getElementById("atlasSearch").value);refreshContinue();}
+    if(door==="instruments")initInstruments();
+    if(door==="arena")initArena();
+    if(door==="data")initData();
+    if(door==="project")initProject();
+    if(door==="evidence")initEvidence();
+    if(door==="home"){refreshContinue();
+      var kr=document.getElementById("kRange"),nr=document.getElementById("noiseRange");
+      if(kr){kr.value=knn.k;document.getElementById("kOut").textContent="k = "+knn.k;}
+      if(nr){nr.value=knn.noise;document.getElementById("noiseOut").textContent=knn.noise.toFixed(2);}
+      document.getElementById("shapeMoons").setAttribute("aria-pressed",String(knn.shape==="moons"));
+      document.getElementById("shapeBlobs").setAttribute("aria-pressed",String(knn.shape==="blobs"));}
+  }catch(err){/* navigation (title/scroll/redraw) proceeds regardless */}
   document.title="Eigenarium — "+({home:"The Robot Commonwealth",atlas:"Atlas",instruments:"Instruments",
     arena:"Arena",data:"Data",project:"Project",evidence:"Evidence"}[door]||"The Robot Commonwealth");
-  window.scrollTo(0,0);
+  scrollTopNow();
+  requestAnimationFrame(redrawVisible);
 }
 window.addEventListener("hashchange",route);
 /* theme redraw for canvases */
 document.getElementById("themeBtn").addEventListener("click",function(){
-  setTimeout(function(){
-    if(arena.ready&&!document.getElementById("arenaView").classList.contains("view-hidden"))drawArena();
-    if(project.ready&&!document.getElementById("projectView").classList.contains("view-hidden"))drawProject();
-    if(dataReady&&!document.getElementById("dataView").classList.contains("view-hidden")&&window.__redrawPrep)window.__redrawPrep();
-    if(!document.getElementById("instrumentsView").classList.contains("view-hidden")&&window.__redrawInstruments)window.__redrawInstruments();
-    if(!document.getElementById("topicView").classList.contains("view-hidden")&&window.__redrawTopic)window.__redrawTopic();
-    window.dispatchEvent(new Event("resize"));
-  },40);
+  setTimeout(function(){redrawVisible();window.dispatchEvent(new Event("resize"));},40);
 });
 /* ================= boot ================= */
 renderAtlas("");
